@@ -169,12 +169,49 @@ header{background:linear-gradient(100deg,#fff9eaf5,#f2e4c9f5);border-bottom:1px 
 @media(prefers-reduced-motion:reduce){.card,.visual img{transition:none!important;animation:none!important}}
 @media print{.slide:before,.slide:after,.visual:before{display:none!important}}
 
+
+/* Interactive exhibition hall */
+.exhibition-slide{background:radial-gradient(ellipse at 50% 0%,#f4e5c4 0,transparent 55%),linear-gradient(135deg,#fff9eb,#f1e4c9)}
+.exhibition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 16px}
+.exhibit-card{appearance:none;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:9px;padding:11px;background:linear-gradient(145deg,#fffdf6,#f4e8d0);border:1px solid #c9aa69;border-radius:12px;box-shadow:0 9px 22px #4a301c18;transition:transform .25s,box-shadow .25s}
+.exhibit-card:hover,.exhibit-card:focus-visible{transform:translateY(-7px);box-shadow:0 16px 30px #4a301c2b;outline:2px solid #a52d35;outline-offset:3px}
+.exhibit-card img{width:100%;height:clamp(105px,14vw,165px);object-fit:cover;border:4px solid #e5d1a4;border-radius:6px;background:#e9dec7}
+.exhibit-card strong{font:700 clamp(14px,1.3vw,19px)/1.25 Georgia,serif;color:#76232c}
+.exhibit-card>span:not(.exhibit-tag){font-size:12px;line-height:1.4;color:#5f5140}
+.exhibit-card em{font-size:11px;font-style:normal;font-weight:800;color:#986c28;margin-top:auto}
+.exhibit-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8c672c;font-weight:800}
+.exhibition-note{padding:12px 16px;border-top:1px solid #c7a86a;border-bottom:1px solid #c7a86a;text-align:center;color:#684b25;font:italic 16px Georgia,serif}
+.exhibition-note span{color:#ad7c2d;margin-right:8px}
+#exhibition-modal{position:fixed;inset:0;z-index:1000;background:#1c1110d9;display:none;place-items:center;padding:20px;backdrop-filter:blur(7px)}
+#exhibition-modal.open{display:grid}
+.exhibit-dialog{width:min(760px,100%);max-height:88vh;overflow:auto;position:relative;background:#fff8e9;border:2px solid #c9a65e;box-shadow:0 25px 80px #0008;padding:clamp(20px,4vw,38px);border-radius:14px}
+.exhibit-dialog h3{font:700 clamp(25px,4vw,38px) Georgia,serif;color:#79242c;margin:8px 38px 12px 0}
+.exhibit-dialog p{line-height:1.75;color:#493b2e}
+.exhibit-dialog .modal-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9b762f;font-weight:800}
+.exhibit-close{position:absolute;right:15px;top:12px;border:1px solid #b99a5d;background:#f5e7c8;border-radius:50%;width:38px;height:38px;font-size:22px;cursor:pointer}
+.exhibit-jump{border:0;background:#842631;color:#fff4dc;padding:11px 16px;border-radius:6px;font-weight:700;cursor:pointer}
+@media(max-width:760px){.exhibition-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exhibit-card{padding:8px}.exhibit-card img{height:112px}}
+@media(max-width:420px){.exhibit-card img{height:90px}}
+@media(prefers-reduced-motion:reduce){.exhibit-card{transition:none}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM · HỒNG NGỌC</div><div class="controls"><button id="prev" aria-label="Trang trước">←</button><span class="counter" id="counter">1 / 38</span><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
 <main id="deck">
 <section class="slide active cover"><div class="eyebrow">Hành trình qua hơn 2.000 năm lịch sử</div><h1>LỊCH SỬ<br>VIỆT NAM</h1><p class="lead">Từ buổi đầu dựng nước đến thời đại hội nhập — hành trình hình thành bản sắc, bảo vệ độc lập và xây dựng đất nước.</p><p class="date">BÀI THUYẾT TRÌNH 39 SLIDE</p><p class="navhint">Dùng ← → hoặc nút điều hướng để trình chiếu · Nhấn F để toàn màn hình</p><span class="slideNo">01 / 38</span></section>
-<section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div><span class="slideNo">02 / 38</span></section>
+<section class="slide exhibition-slide">
+  <div class="eyebrow">Không gian triển lãm · Bảo tàng lịch sử Việt Nam</div>
+  <h2>Chạm vào những dấu ấn lịch sử</h2>
+  <p class="lead">Không chỉ nhìn lại sự kiện — hãy khám phá những hiện vật, văn bản và địa danh đã lưu giữ ký ức của dân tộc.</p>
+  <div class="exhibition-grid">
+   <button class="exhibit-card" data-exhibit="drum"><span class="exhibit-tag">01 · Văn hóa cổ</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dong%20Son%20bronze%20drum%20-%20Temple%20of%20Literature%2C%20Hanoi%20-%20DSC04613.JPG" alt="Trống đồng Đông Sơn"><strong>Trống đồng Đông Sơn</strong><span>Âm vang của một nền văn hóa rực rỡ</span><em>Chạm để khám phá ↗</em></button>
+   <button class="exhibit-card" data-exhibit="coloaloa"><span class="exhibit-tag">02 · Nhà nước Âu Lạc</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/AnDuongVuong%2C%20crop.jpg" alt="Di tích Cổ Loa"><strong>Thành Cổ Loa</strong><span>Dấu tích của một kinh đô cổ</span><em>Chạm để khám phá ↗</em></button>
+   <button class="exhibit-card" data-exhibit="edict"><span class="exhibit-tag">03 · Triều Lý</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ly%20Thai%20To%20statue%20Kien%20So.jpg" alt="Tượng Lý Thái Tổ"><strong>Chiếu dời đô</strong><span>Tầm nhìn mở ra kinh đô Thăng Long</span><em>Chạm để khám phá ↗</em></button>
+   <button class="exhibit-card" data-exhibit="paris"><span class="exhibit-tag">04 · Lịch sử hiện đại</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam%20peace%20agreement%20signing.jpg" alt="Lễ ký Hiệp định Paris"><strong>Hiệp định Paris 1973</strong><span>Dấu mốc trên hành trình ngoại giao</span><em>Chạm để khám phá ↗</em></button>
+  </div>
+  <div class="exhibition-note"><span>✦</span> Mỗi hiện vật là một cánh cửa mở vào câu chuyện của cả một thời đại.</div>
+ </section>
+ <section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div><span class="slideNo">02 / 38</span></section>
 <section class="slide"><div class="eyebrow">Bản đồ hành trình</div><h2>02 · Các chặng lớn</h2><div class="cards"><div class="card"><b>Buổi đầu dựng nước</b>Văn hóa Đông Sơn, Văn Lang, Âu Lạc.</div><div class="card"><b>Bắc thuộc và tự chủ</b>Đấu tranh chống đô hộ, giành quyền tự chủ.</div><div class="card"><b>Đại Việt độc lập</b>Các triều Ngô, Đinh, Tiền Lê, Lý, Trần, Lê.</div><div class="card"><b>Biến động và thống nhất</b>Nam–Bắc triều, Tây Sơn, nhà Nguyễn.</div><div class="card"><b>Thời thuộc địa và cách mạng</b>Phong trào yêu nước, Đảng Cộng sản, Cách mạng tháng Tám.</div><div class="card"><b>Hiện đại</b>Kháng chiến, thống nhất, Đổi mới và hội nhập.</div></div><span class="slideNo">03 / 38</span></section>
 <section class="slide chapter"><div class="eyebrow">Phần I · Thời kỳ đầu</div><h2>Buổi đầu dựng nước<br>và giữ nước</h2><p class="lead">Cư dân cổ, nền nông nghiệp lúa nước và những nhà nước sơ khai đặt nền móng cho lịch sử Việt Nam.</p><span class="slideNo">04 / 38</span></section>
 <section class="slide"><div class="eyebrow">Tiền sử</div><h2>03 · Cư dân cổ và đời sống nguyên thủy</h2><div class="layout"><div class="copy"><p>Trên lãnh thổ Việt Nam ngày nay, dấu tích khảo cổ cho thấy con người đã cư trú từ rất sớm. Các di chỉ như Núi Đọ, Sơn Vi, Hòa Bình và Bắc Sơn phản ánh những giai đoạn phát triển khác nhau.</p><ul class="facts"><li>Săn bắt, hái lượm, chế tác công cụ đá.</li><li>Dần biết trồng trọt, chăn nuôi và định cư lâu dài.</li><li>Cộng đồng cư trú gắn với sông, suối, đồng bằng và thung lũng.</li><li>Đồ gốm, công cụ và di cốt là nguồn tư liệu quan trọng để nghiên cứu.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Stone%20Art%20%289733133613%29.jpg" alt="Công cụ đá thời tiền sử"><div class="caption">Công cụ đá — hiện vật khảo cổ minh họa.</div></div></div><span class="slideNo">05 / 38</span></section>
@@ -212,7 +249,9 @@ header{background:linear-gradient(100deg,#fff9eaf5,#f2e4c9f5);border-bottom:1px 
 <section class="slide"><div class="eyebrow">1954–1975</div><h2>29 · Chiến tranh Việt Nam và bối cảnh quốc tế</h2><p>Sau năm 1954, Việt Nam tồn tại hai chính quyền ở hai miền, trong bối cảnh Chiến tranh Lạnh. Xung đột ngày càng mở rộng, có sự tham gia và can dự của nhiều quốc gia, gây tổn thất rất lớn cho người dân.</p><div class="cards"><div class="card"><b>Chính trị</b>Hai miền theo đuổi mục tiêu và mô hình chính trị khác nhau.</div><div class="card"><b>Quốc tế</b>Mỹ, Liên Xô, Trung Quốc và nhiều nước có những vai trò khác nhau trong xung đột.</div><div class="card"><b>Xã hội</b>Dân thường chịu hậu quả từ chiến sự, di dời, chia cắt gia đình và phá hủy cơ sở hạ tầng.</div><div class="card"><b>Ngoại giao</b>Đàm phán Paris kéo dài nhiều năm, phản ánh nỗ lực tìm giải pháp cho chiến tranh.</div></div><div class="layout"><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam%20peace%20agreement%20signing.jpg" alt="Ngoại trưởng Hoa Kỳ William Rogers ký Hiệp định Paris về Việt Nam ngày 27 tháng 1 năm 1973"><div class="caption">Lễ ký Hiệp định Paris ngày 27/1/1973 — một dấu mốc ngoại giao quan trọng.</div></div></div><span class="slideNo">36 / 38</span></section>
 <section class="slide"><div class="eyebrow">Kết thúc chiến tranh</div><h2>30 · Năm 1975 và thống nhất</h2><div class="layout"><div class="copy"><p>Cuộc Tổng tiến công và nổi dậy mùa Xuân 1975 dẫn đến sự kết thúc của chính quyền Việt Nam Cộng hòa ngày 30/4/1975 tại Sài Gòn. Đất nước tiến tới thống nhất về mặt nhà nước năm 1976.</p><ul class="facts"><li>Chiến dịch Tây Nguyên, Huế–Đà Nẵng và Chiến dịch Hồ Chí Minh là các bước tiến quân quan trọng.</li><li>Ngày 30/4 trở thành mốc kết thúc chiến tranh ở Việt Nam.</li><li>Thống nhất mở ra nhiệm vụ hàn gắn hậu quả chiến tranh và tái thiết.</li><li>Di sản chiến tranh gồm mất mát nhân mạng, thương tật, chất độc hóa học và những chia cắt kéo dài.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reunification%20Palace%2C%20Ho%20Chi%20Minh%20City%2C%20Vietnam.jpg" alt="Dinh Thống Nhất tại Thành phố Hồ Chí Minh, địa điểm lịch sử gắn với ngày 30 tháng 4 năm 1975"><div class="caption">Dinh Thống Nhất ngày nay, địa điểm gắn với sự kiện kết thúc chiến tranh ngày 30/4/1975.</div></div></div><span class="slideNo">37 / 38</span></section>
 <section class="slide"><div class="eyebrow">Từ 1975 đến nay</div><h2>31 · Đổi mới, hội nhập và tương lai</h2><p>Năm 1986, Việt Nam khởi xướng công cuộc Đổi mới, từng bước chuyển đổi cơ chế kinh tế, mở rộng quan hệ đối ngoại và tham gia sâu hơn vào nền kinh tế thế giới.</p><div class="cards"><div class="card"><b>Kinh tế</b>Phát triển sản xuất hàng hóa, thu hút đầu tư và mở rộng thương mại.</div><div class="card"><b>Đối ngoại</b>Bình thường hóa và mở rộng quan hệ với nhiều quốc gia, gia nhập ASEAN năm 1995 và WTO năm 2007.</div><div class="card"><b>Xã hội</b>Đời sống, giáo dục, y tế và hạ tầng thay đổi mạnh, song còn nhiều thách thức.</div><div class="card"><b>Tương lai</b>Đổi mới sáng tạo, bảo vệ môi trường, nâng cao chất lượng giáo dục và gìn giữ văn hóa.</div></div><div class="layout"><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho%20Chi%20Minh%20City%20Skyline.jpg" alt="Đường chân trời hiện đại của Thành phố Hồ Chí Minh"><div class="caption">Thành phố Hồ Chí Minh với các tòa nhà cao tầng, thể hiện quá trình đô thị hóa và phát triển kinh tế.</div></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reunification%20Palace%2C%20Ho%20Chi%20Minh%20City%2C%20Vietnam.jpg" alt="Dinh Thống Nhất giữa không gian đô thị hiện đại của Thành phố Hồ Chí Minh"><div class="caption">Di tích lịch sử tiếp tục được gìn giữ trong một Việt Nam đang hiện đại hóa và hội nhập.</div></div></div><p class="quote">Học lịch sử để hiểu quá khứ, nhìn rõ hiện tại và có trách nhiệm với tương lai.</p><span class="slideNo">38 / 38</span></section>
-</main><footer><span>HỒNG NGỌC · BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
+</main>
+<div id="exhibition-modal" role="dialog" aria-modal="true" aria-labelledby="exhibit-title"><div class="exhibit-dialog"><button class="exhibit-close" aria-label="Đóng">×</button><div class="modal-kicker">Hồ sơ hiện vật · Triển lãm</div><h3 id="exhibit-title"></h3><p id="exhibit-description"></p><p id="exhibit-context"></p><button class="exhibit-jump" id="exhibit-jump">Đến nội dung lịch sử liên quan →</button></div></div>
+<footer><span>HỒNG NGỌC · BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 slides.forEach(slide=>{
@@ -400,4 +439,27 @@ document.querySelectorAll('.visual img').forEach(img=>{
 [/Cách mạng tháng Tám/i,0,'Quảng trường Ba Đình gắn với sự kiện Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2/9/1945.'],
 [/Năm 1975 và thống nhất/i,0,'Xe tăng 843 tại Dinh Độc Lập, hình ảnh gắn với sự kiện ngày 30/4/1975.']
 ];document.querySelectorAll('.slide').forEach(s=>{const title=s.querySelector('h1,h2')?.textContent||'';const rule=rules.find(r=>r[0].test(title));const img=s.querySelector('.visual img');if(rule&&img){img.alt=rule[2];img.title=rule[2];}})})();
+
+/* Exhibition object cards */
+(()=>{
+ const records={
+  drum:{title:'Trống đồng Đông Sơn',description:'Trống đồng là một trong những biểu tượng nổi bật của văn hóa Đông Sơn. Hoa văn trên mặt trống và tang trống phản ánh kỹ thuật đúc đồng, thẩm mỹ và đời sống tinh thần của cư dân Việt cổ.',context:'Hãy chú ý các họa tiết hình học, chim, người và thuyền. Đây là tư liệu để tìm hiểu sinh hoạt cộng đồng, nghi lễ và trình độ thủ công thời cổ.',slide:5},
+  coloaloa:{title:'Thành Cổ Loa',description:'Cổ Loa gắn với nhà nước Âu Lạc và An Dương Vương. Hệ thống thành lũy nhiều vòng cho thấy quy mô tổ chức xây dựng và phòng thủ của một trung tâm chính trị cổ.',context:'Di tích ngày nay kết nối truyền thuyết với khảo cổ học. Cần phân biệt chuyện dân gian được lưu truyền với điều có thể kiểm chứng từ dấu tích vật chất.',slide:7},
+  edict:{title:'Chiếu dời đô năm 1010',description:'Năm 1010, Lý Công Uẩn quyết định chuyển kinh đô từ Hoa Lư ra Đại La và đổi tên thành Thăng Long. Quyết định này mở đầu một thời kỳ phát triển lâu dài của kinh đô.',context:'Chiếu dời đô thể hiện tầm nhìn về vị trí địa lý, giao thông và triển vọng phát triển quốc gia. Hãy liên hệ văn bản lịch sử với không gian Thăng Long – Hà Nội ngày nay.',slide:18},
+  paris:{title:'Hiệp định Paris năm 1973',description:'Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được ký ngày 27/1/1973. Đây là một dấu mốc ngoại giao quan trọng trong tiến trình lịch sử hiện đại.',context:'Bức ảnh ghi lại lễ ký kết, nhắc người xem nhìn lịch sử không chỉ qua chiến trường mà còn qua đàm phán, quan hệ quốc tế và nỗ lực tìm kiếm giải pháp chính trị.',slide:36}
+ };
+ const modal=document.getElementById('exhibition-modal');if(!modal)return;let target=0;
+ document.querySelectorAll('.exhibit-card').forEach(card=>card.addEventListener('click',()=>{
+  const item=records[card.dataset.exhibit];if(!item)return;target=item.slide;
+  document.getElementById('exhibit-title').textContent=item.title;
+  document.getElementById('exhibit-description').textContent=item.description;
+  document.getElementById('exhibit-context').textContent=item.context;modal.classList.add('open');
+ }));
+ const close=()=>modal.classList.remove('open');
+ modal.querySelector('.exhibit-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.getElementById('exhibit-jump').addEventListener('click',()=>{close();show(target-1)});
+})();
+
 </script></body></html>
