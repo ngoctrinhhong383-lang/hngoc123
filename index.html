@@ -12,6 +12,31 @@ header{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;align-items:c
 main{padding-top:80px}.slide{min-height:calc(100vh - 80px);padding:5vh 7vw 9vh;display:none;position:relative;overflow:hidden;max-width:1400px;margin:auto;background:linear-gradient(130deg,#fff9e9e8,#f3e5c6e8);border:1px solid #d3bd88;box-shadow:0 12px 40px #5e42141c}.slide.active{display:flex;flex-direction:column;justify-content:center;animation:appear .55s cubic-bezier(.2,.8,.2,1)}@keyframes appear{from{opacity:0;transform:translateY(22px) scale(.99);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}.eyebrow{text-transform:uppercase;color:var(--gold);font:800 .8rem/1.4 system-ui,sans-serif;letter-spacing:.2em}.slide h1{font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.05;max-width:950px;margin:.4em 0;color:var(--red);text-shadow:1px 2px 0 #e4d0a4}.slide h2{font-size:clamp(2rem,4.5vw,4rem);line-height:1.12;margin:.25em 0 .5em;color:var(--red)}.lead{font-size:clamp(1.1rem,2vw,1.45rem);color:#6d5140;max-width:900px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center}.copy{max-width:850px}.visual img{width:100%;max-height:52vh;object-fit:cover;border-radius:2px;border:7px solid #fffdf4;box-shadow:0 15px 35px #62451d30}.caption{font-size:.8rem;color:#806c57;margin-top:8px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:18px;background:#fff9e9;border:1px solid #d8c394;border-left:4px solid var(--gold);box-shadow:0 5px 15px #6b4b1a0c}.card b{display:block;color:var(--red);margin-bottom:5px}.facts{padding-left:1.25em}.facts li{margin:.35em 0}.quote{border-left:4px solid var(--red);padding:12px 20px;background:#f0e1bd;color:#6a352e;font-size:1.2rem;font-style:italic}.slideNo{position:absolute;right:4vw;bottom:18px;color:#9b8060;font:700 12px system-ui,sans-serif;letter-spacing:.12em}footer{display:flex;justify-content:space-between;gap:10px;padding:20px 4vw;color:#80654d;font:12px system-ui,sans-serif;border-top:1px solid #d6c08f;background:#fff8e8}
 @media(max-width:760px){header{padding:9px 12px;gap:6px}.brand{font-size:11px}.controls{gap:4px}.controls button{padding:7px;font-size:12px}.counter{min-width:48px;font-size:12px}main{padding-top:70px}.slide{padding:35px 22px 60px;min-height:calc(100vh - 70px)}.layout{grid-template-columns:1fr;gap:20px}.visual img{max-height:35vh}.cards{grid-template-columns:1fr}.slideNo{bottom:10px}footer{font-size:10px;flex-wrap:wrap}body:before{inset:3px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Họa tiết trang trí phong cách mỹ thuật truyền thống */
+.slide{isolation:isolate}
+.slide .heritage-corners{position:absolute;inset:13px;z-index:0;pointer-events:none;opacity:.78}
+.slide .heritage-corners span{position:absolute;color:#b58a42;font-family:Georgia,serif;line-height:1;text-shadow:0 1px 0 #fff5d9}
+.slide .heritage-corners .tl{top:0;left:0;font-size:clamp(30px,4vw,52px);transform:rotate(-35deg)}
+.slide .heritage-corners .tr{top:0;right:0;font-size:clamp(25px,3.5vw,44px);transform:rotate(35deg) scaleX(-1)}
+.slide .heritage-corners .bl{bottom:0;left:0;font-size:clamp(25px,3.5vw,44px);transform:rotate(-145deg) scaleX(-1)}
+.slide .heritage-corners .br{bottom:0;right:0;font-size:clamp(30px,4vw,52px);transform:rotate(145deg)}
+.slide .heritage-corners:before{content:"";position:absolute;inset:5px;border:1px solid #c4a15d;opacity:.34}
+.slide .heritage-corners:after{content:"";position:absolute;inset:11px;border:1px dashed #c4a15d;opacity:.2}
+.slide>*:not(.heritage-corners){position:relative;z-index:1}
+.slide:nth-of-type(5n+3) .heritage-corners span{color:#e2bd70;text-shadow:0 1px 0 #4a241e}
+.heritage-motion{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
+.heritage-motion span{position:absolute;bottom:-50px;color:#bd8b36;opacity:0;filter:drop-shadow(0 2px 2px #8b642522);animation:heritageFloat var(--duration,18s) linear infinite;animation-delay:var(--delay,0s);font-family:Georgia,serif}
+.heritage-motion span:nth-child(1){left:7%;--duration:21s;--delay:-8s;font-size:22px}
+.heritage-motion span:nth-child(2){left:24%;--duration:25s;--delay:-17s;font-size:15px}
+.heritage-motion span:nth-child(3){left:48%;--duration:23s;--delay:-5s;font-size:19px}
+.heritage-motion span:nth-child(4){left:72%;--duration:27s;--delay:-13s;font-size:24px}
+.heritage-motion span:nth-child(5){left:91%;--duration:22s;--delay:-3s;font-size:16px}
+@keyframes heritageFloat{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}12%{opacity:.42}75%{opacity:.28}100%{transform:translate3d(22px,-115vh,0) rotate(150deg);opacity:0}}
+@media(max-width:760px){.slide .heritage-corners{inset:7px;opacity:.55}.slide .heritage-corners:before{inset:4px}.slide .heritage-corners:after{display:none}.heritage-motion span{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){.heritage-motion span{animation:none;display:none}}
+@media print{.heritage-motion{display:none!important}.slide .heritage-corners{opacity:.5}}
+
 @media print{header,.progress,footer{display:none!important}body{background:white}body:before{display:none}main{padding:0}.slide{display:flex!important;min-height:0;page-break-after:always;box-shadow:none;border:1px solid #d3bd88;animation:none;padding:20mm}.visual img{max-height:80mm}}
 
 /* CONCEPT VARIATIONS: each few slides gets its own visual rhythm */
@@ -128,7 +153,16 @@ body{font-size:17px;line-height:1.75}
 <section class="slide"><div class="eyebrow">Từ 1975 đến nay</div><h2>31 · Đổi mới, hội nhập và tương lai</h2><p>Năm 1986, Việt Nam khởi xướng công cuộc Đổi mới, từng bước chuyển đổi cơ chế kinh tế, mở rộng quan hệ đối ngoại và tham gia sâu hơn vào nền kinh tế thế giới.</p><div class="cards"><div class="card"><b>Kinh tế</b>Phát triển sản xuất hàng hóa, thu hút đầu tư và mở rộng thương mại.</div><div class="card"><b>Đối ngoại</b>Bình thường hóa và mở rộng quan hệ với nhiều quốc gia, gia nhập ASEAN năm 1995 và WTO năm 2007.</div><div class="card"><b>Xã hội</b>Đời sống, giáo dục, y tế và hạ tầng thay đổi mạnh, song còn nhiều thách thức.</div><div class="card"><b>Tương lai</b>Đổi mới sáng tạo, bảo vệ môi trường, nâng cao chất lượng giáo dục và gìn giữ văn hóa.</div></div><div class="layout"><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho%20Chi%20Minh%20City%20Skyline.jpg" alt="Đường chân trời hiện đại của Thành phố Hồ Chí Minh"><div class="caption">Thành phố Hồ Chí Minh với các tòa nhà cao tầng, thể hiện quá trình đô thị hóa và phát triển kinh tế.</div></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Reunification%20Palace%2C%20Ho%20Chi%20Minh%20City%2C%20Vietnam.jpg" alt="Dinh Thống Nhất giữa không gian đô thị hiện đại của Thành phố Hồ Chí Minh"><div class="caption">Di tích lịch sử tiếp tục được gìn giữ trong một Việt Nam đang hiện đại hóa và hội nhập.</div></div></div><p class="quote">Học lịch sử để hiểu quá khứ, nhìn rõ hiện tại và có trách nhiệm với tương lai.</p><span class="slideNo">38 / 38</span></section>
 </main><footer><span>HỒNG NGỌC · BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
 <script>
-const slides=[...document.querySelectorAll('.slide')];let i=0;
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach(slide=>{
+ const corners=document.createElement('div');corners.className='heritage-corners';corners.setAttribute('aria-hidden','true');
+ corners.innerHTML='<span class="tl">❧</span><span class="tr">❧</span><span class="bl">❧</span><span class="br">❧</span>';
+ slide.prepend(corners);
+});
+const motion=document.createElement('div');motion.className='heritage-motion';motion.setAttribute('aria-hidden','true');
+motion.innerHTML='<span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span>';
+document.body.appendChild(motion);
+let i=0;
 function show(n,fromAuto=false){const continueAuto=autoPresentation&&!fromAuto;if(continueAuto&&'speechSynthesis'in window){window.speechSynthesis.cancel();activeUtterance=null;}else if(typeof stopNarration==='function'&&!fromAuto)stopNarration();i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('counter').textContent=(i+1)+' / '+slides.length;document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#slide-'+(i+1));if(typeof updateNarrationPanel==='function'&&(fromAuto||continueAuto||slides[i].querySelector('.narration-panel')))updateNarrationPanel();if(continueAuto)setTimeout(()=>speakCurrentSlide(true),350);}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
 document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
