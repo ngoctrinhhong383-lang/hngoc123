@@ -363,6 +363,28 @@ main,#deck{height:auto!important;min-height:0!important;overflow:visible!importa
  .slide.text-repair .visual img{max-height:36vh!important}
 }
 
+
+/* Simplified frame system: one clean frame, no stacked outlines */
+body:before{display:none!important}
+.slide{outline:0!important;outline-offset:0!important;box-shadow:0 14px 38px #39261924!important}
+.slide:not(.cover){border:2px solid #c7a45e!important;box-shadow:0 14px 38px #39261924!important}
+.slide.cover{
+ border:3px solid #c7a45e!important;
+ outline:0!important;
+ box-shadow:inset 0 0 0 5px #fff4d7, inset 0 0 0 7px #a77b36, 0 14px 38px #39261935!important;
+}
+.slide .heritage-corners{inset:20px!important;opacity:.85!important}
+.slide .heritage-corners:before,
+.slide .heritage-corners:after{display:none!important}
+.slide.cover .heritage-corners{inset:22px!important}
+.slide.cover .heritage-corners span{font-size:clamp(28px,3.8vw,48px)!important}
+.slide:before{opacity:.12!important}
+.slide:after{opacity:.25!important}
+@media(max-width:760px){
+ .slide.cover{border-width:2px!important;box-shadow:inset 0 0 0 4px #fff4d7,0 8px 24px #39261925!important}
+ .slide .heritage-corners{inset:12px!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
