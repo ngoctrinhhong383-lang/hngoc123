@@ -310,6 +310,59 @@ main,#deck{height:auto!important;min-height:0!important;overflow:visible!importa
  .slide .visual img{max-height:42vh!important}
 }
 
+
+/* Targeted text-visibility repair for slides reported by the presenter */
+.slide.text-repair{
+  color:#38271f!important;
+  background:linear-gradient(135deg,#fffaf0 0%,#f6ead0 100%)!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  gap:clamp(12px,1.8vh,22px)!important;
+}
+.slide.text-repair .eyebrow{color:#8b6428!important;opacity:1!important}
+.slide.text-repair h1,.slide.text-repair h2{
+  color:#84232d!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-family:Georgia,"Noto Serif",serif!important;
+  font-size:clamp(1.85rem,3.5vw,3.35rem)!important;
+  line-height:1.32!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  max-height:none!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+.slide.text-repair p,.slide.text-repair li,.slide.text-repair .lead,
+.slide.text-repair .facts,.slide.text-repair .copy,.slide.text-repair .caption,
+.slide.text-repair .card,.slide.text-repair b{
+  color:#38271f!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-family:Arial,"Noto Sans",sans-serif!important;
+  font-size:clamp(1rem,1.15vw,1.12rem)!important;
+  line-height:1.85!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  max-height:none!important;
+  text-overflow:clip!important;
+  overflow-wrap:break-word!important;
+}
+.slide.text-repair .lead{font-size:clamp(1.08rem,1.5vw,1.28rem)!important;color:#60422f!important}
+.slide.text-repair .layout{grid-template-columns:minmax(0,1.08fr) minmax(240px,.92fr)!important;align-items:start!important;gap:clamp(18px,3vw,42px)!important}
+.slide.text-repair .copy{min-width:0!important}
+.slide.text-repair .facts{padding-left:1.3em!important}
+.slide.text-repair .facts li{margin:.45em 0!important}
+.slide.text-repair .visual{min-width:0!important;align-self:center!important}
+.slide.text-repair .visual img{display:block!important;width:100%!important;height:auto!important;max-height:48vh!important;object-fit:contain!important}
+.slide.text-repair .card{background:#fffaf0!important;border:1px solid #d4bd8e!important}
+.slide.text-repair .heritage-seal{opacity:.07!important}
+@media(max-width:760px){
+ .slide.text-repair .layout{grid-template-columns:minmax(0,1fr)!important}
+ .slide.text-repair h2{font-size:clamp(1.7rem,7.5vw,2.5rem)!important}
+ .slide.text-repair .visual img{max-height:36vh!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -387,7 +440,15 @@ main,#deck{height:auto!important;min-height:0!important;overflow:visible!importa
 </div>
 <footer><span>BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
 <script>
+
 const slides=[...document.querySelectorAll('.slide')];
+// Explicitly protect the six slides whose text was reported as disappearing.
+const repairedSlideTitles=['An Dương Vương và thành Cổ Loa','Dời đô ra Thăng Long','Lê Thánh Tông và thời thịnh trị','Nhà Nguyễn và kinh đô Huế','Nguyễn Ái Quốc và sự ra đời của Đảng Cộng sản Việt Nam','Năm 1975 và thống nhất'];
+slides.forEach(slide=>{
+ const title=slide.querySelector('h1,h2')?.textContent?.replace(/^\\s*\\d+\\s*[·.]\\s*/,'').trim()||'';
+ if(repairedSlideTitles.some(key=>title.includes(key))) slide.classList.add('text-repair');
+});
+
 slides.forEach((slide,index)=>{
  const corners=document.createElement('div');corners.className='heritage-corners';corners.setAttribute('aria-hidden','true');
  corners.innerHTML='<span class="tl">❧</span><span class="tr">❧</span><span class="bl">❧</span><span class="br">❧</span>';
