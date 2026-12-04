@@ -254,6 +254,37 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
 .slide h1,.slide h2,.slide p,.slide li,.slide .card,.slide .quote{max-height:none!important;overflow:visible!important;text-overflow:clip!important}
 .slide .layout,.slide .cards,.slide .copy,.slide .visual{min-height:0;overflow:visible!important}
 @media(max-width:760px){.slide{min-height:calc(100vh - 70px);padding-bottom:42px!important}.slide .layout{grid-template-columns:minmax(0,1fr)!important}.slide h2{overflow-wrap:anywhere!important}}
+
+/* LỚP TRANG TRÍ DI SẢN VIỆT: trống đồng, chim Lạc, hạc và rồng cách điệu */
+.slide{isolation:isolate;position:relative}
+.slide .heritage-seal{position:absolute;right:clamp(18px,4vw,64px);top:clamp(24px,6vh,70px);width:clamp(118px,18vw,250px);aspect-ratio:1;color:#a9782e;opacity:.16;z-index:0;pointer-events:none;filter:drop-shadow(0 4px 2px #8c5b2420)}
+.slide .heritage-seal svg{display:block;width:100%;height:100%;overflow:visible}
+.slide .heritage-seal.motif-0{color:#a7792f;opacity:.14}
+.slide .heritage-seal.motif-1{color:#9b2933;opacity:.13;transform:rotate(-12deg) scale(1.06)}
+.slide .heritage-seal.motif-2{color:#a7792f;opacity:.14;transform:rotate(8deg)}
+.slide .heritage-seal.motif-3{color:#9b2933;opacity:.13;transform:rotate(5deg) scale(1.08)}
+.slide .heritage-corners{inset:17px;opacity:.9}
+.slide .heritage-corners:before{inset:4px;border:1px solid #b78b43;box-shadow:inset 0 0 0 4px #b78b4312,0 0 0 1px #fff7e5}
+.slide .heritage-corners:after{inset:12px;border:1px solid #c7a15e;opacity:.35}
+.slide .heritage-corners span{font-size:clamp(32px,4.2vw,58px);color:#a7792f}
+.slide:before{content:"";position:absolute;left:7%;right:7%;top:25px;height:13px;z-index:0;pointer-events:none;opacity:.28;background:repeating-linear-gradient(90deg,transparent 0 8px,#b68a43 8px 10px,transparent 10px 18px);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.slide:after{content:"";position:absolute;left:calc(50% - 70px);bottom:17px;width:140px;height:12px;z-index:0;pointer-events:none;opacity:.45;background:radial-gradient(ellipse at center,#b78b43 0 2px,transparent 3px),linear-gradient(90deg,transparent,#b78b43 20%,#b78b43 80%,transparent);background-size:14px 8px,100% 1px;background-position:center,center;background-repeat:repeat-x,no-repeat}
+.slide>*:not(.heritage-corners):not(.heritage-seal){position:relative;z-index:1}
+.slide.cover{border:12px double #b68a43;box-shadow:inset 0 0 0 5px #fff8e5,0 18px 55px #4b281f2b}
+.slide.cover:before{top:22px;height:20px;opacity:.48}
+.slide.cover .heritage-seal{right:7%;top:20%;width:clamp(190px,29vw,390px);opacity:.25;color:#9b2632}
+.slide.cover .heritage-corners{inset:20px}
+.slide.chapter .heritage-seal{width:clamp(180px,24vw,320px);opacity:.2;top:18%;right:7%}
+.slide:nth-of-type(5n+3) .heritage-seal{color:#f0cc7d;opacity:.19}
+.slide:nth-of-type(5n+3) .heritage-corners span{color:#e2bd70}
+.slide .card{position:relative;overflow:hidden;border-radius:3px;transition:transform .25s,box-shadow .25s}
+.slide .card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #6b4b1a20}
+.slide .card:after{content:"✦";position:absolute;right:10px;bottom:0;font-size:30px;color:#bd8b3620;pointer-events:none}
+.slide h2{text-wrap:balance;text-shadow:0 1px 0 #fff4d7}
+.slide:nth-of-type(5n+3) h2{text-shadow:0 1px 0 #3c1c18}
+@media(max-width:760px){.slide .heritage-seal{width:100px;right:16px;top:32px;opacity:.1}.slide.cover .heritage-seal{width:145px;top:20%;right:5%}.slide .heritage-corners{inset:8px}.slide:before{top:15px;left:12%;right:12%}.slide:after{display:none}.slide .card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.slide .card{transition:none}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -332,10 +363,19 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
 <footer><span>BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
-slides.forEach(slide=>{
+slides.forEach((slide,index)=>{
  const corners=document.createElement('div');corners.className='heritage-corners';corners.setAttribute('aria-hidden','true');
  corners.innerHTML='<span class="tl">❧</span><span class="tr">❧</span><span class="bl">❧</span><span class="br">❧</span>';
  slide.prepend(corners);
+ const seal=document.createElement('div');seal.className='heritage-seal motif-'+(index%4);seal.setAttribute('aria-hidden','true');
+ const motifs=[
+  '<circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="69"/><circle cx="100" cy="100" r="55" stroke-dasharray="2 5"/><path d="M100 32v136M32 100h136M52 52l96 96M148 52l-96 96"/><path d="M100 56l8 22 23 2-18 15 6 23-19-13-19 13 6-23-18-15 23-2z" fill="currentColor"/>',
+  '<path d="M25 119c25-7 35-31 55-42 17-9 31-5 42 4-16 0-25 9-31 20 22-10 42-8 60 5-21-3-35 5-48 18-17 17-42 20-78 8 22 0 37-7 49-19-18 7-33 9-49 6z"/><path d="M89 80c-8-18-4-33 12-46-4 18 0 29 13 38M126 102c17-7 30-5 43 5-17 0-25 5-33 17M53 124l-19 20 32-7" />',
+  '<path d="M100 35c-5 24-4 39 10 51 9 8 14 19 9 34-4 13-16 20-18 37-3-17-17-26-20-42-3-17 7-29 19-38 7-6 9-18 0-42z"/><path d="M111 86c18-12 32-9 44 3-13-2-21 2-27 12 17-3 30 2 40 14-18-6-30-2-40 9M83 107c-16-8-28-6-39 5 14-2 22 3 28 12-15-2-27 4-35 15 16-7 28-4 39 5"/><circle cx="100" cy="100" r="82"/>',
+  '<path d="M24 116c21-27 43-30 62-14 13 11 25 11 38-1 15-14 31-14 52-2-19-2-28 6-39 18-17 18-35 19-54 5-17-12-33-10-59 9z"/><path d="M61 84c10-23 29-35 55-31-14 6-22 15-25 27 19-8 36-5 52 9-22-4-36 3-47 20-10 15-24 19-42 13 16-7 22-18 7-38z"/><path d="M145 66c-3-12 2-22 15-29-4 12-1 19 9 23-9 1-16 3-24 6z"/>'
+ ];
+ seal.innerHTML='<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+motifs[index%4]+'</svg>';
+ slide.appendChild(seal);
 });
 const motion=document.createElement('div');motion.className='heritage-motion';motion.setAttribute('aria-hidden','true');
 motion.innerHTML='<span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span>';
