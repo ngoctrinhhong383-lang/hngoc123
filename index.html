@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@500;600;700;800&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lịch sử Việt Nam — Hồng Ngọc</title>
+<title>Lịch sử Việt Nam</title>
 <style>
 :root{--ink:#4a241e;--muted:#80654d;--gold:#bd8b36;--red:#9e2632;--bg:#f5edda;--panel:#fff8e8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#fffdf4 0,#f6edda 52%,#ead8b2 100%);background-attachment:fixed;color:var(--ink);font:17px/1.7 Georgia,'Times New Roman',serif}
@@ -249,7 +249,7 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
 
 </style></head>
 <body>
-<header><div class="brand">SỬ KÝ VIỆT NAM · HỒNG NGỌC</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
+<header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
 <main id="deck">
 <section class="slide active cover"><div class="eyebrow">Hành trình qua hơn 2.000 năm lịch sử</div><h1>LỊCH SỬ<br>VIỆT NAM</h1><p class="lead">Từ buổi đầu dựng nước đến thời đại hội nhập — hành trình hình thành bản sắc, bảo vệ độc lập và xây dựng đất nước.</p><p class="date">BÀI THUYẾT TRÌNH 39 SLIDE</p><p class="navhint">Dùng ← → hoặc nút điều hướng để trình chiếu · Nhấn F để toàn màn hình</p></section>
 <section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div></section>
@@ -322,7 +322,7 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
   </div>
  </div>
 </div>
-<footer><span>HỒNG NGỌC · BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
+<footer><span>BÀI THUYẾT TRÌNH LỊCH SỬ VIỆT NAM</span><span>← → điều hướng · F toàn màn hình</span></footer>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 slides.forEach(slide=>{
@@ -357,13 +357,7 @@ function refreshVietnameseVoices(){
   const auto=document.createElement('option');auto.value='';auto.textContent='Giọng tự nhiên nhất có sẵn';select.appendChild(auto);
   vietnameseVoices.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=v.name+' · '+v.lang;select.appendChild(option);});
   if(vietnameseVoices.some(v=>v.name===previous))select.value=previous;
-  else{
-   const preferred=[...vietnameseVoices].sort((a,b)=>{
-    const score=v=>((/natural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?3:0)+(/microsoft/i.test(v.name)?2:0)+(v.localService?0:1));
-    return score(b)-score(a);
-   })[0];
-   if(preferred)select.value=preferred.name;
-  }
+  else{select.value='';}
  });
 }
 if('speechSynthesis'in window){refreshVietnameseVoices();window.speechSynthesis.addEventListener?.('voiceschanged',refreshVietnameseVoices);}
@@ -439,13 +433,10 @@ function speakCurrentSlide(autoRun=false){
  const panel=slides[i]?.querySelector('.narration-panel');if(!panel)return;
  refreshVietnameseVoices();
  const utterance=new SpeechSynthesisUtterance(buildNarration(slides[i]));
- utterance.lang='vi-VN';utterance.rate=0.93;utterance.pitch=1;
+ utterance.lang='vi-VN';utterance.rate=1;utterance.pitch=1;
  const voiceSelect=panel.querySelector('.narration-voice');
  const selectedVoice=voiceSelect?.value;
- const voice=selectedVoice?vietnameseVoices.find(v=>v.name===selectedVoice):[...vietnameseVoices].sort((a,b)=>{
-  const score=v=>((/natural|online/i.test(v.name)?4:0)+(/google/i.test(v.name)?3:0)+(/microsoft/i.test(v.name)?2:0)+(v.localService?0:1));
-  return score(b)-score(a);
- })[0];
+ const voice=selectedVoice?vietnameseVoices.find(v=>v.name===selectedVoice):null;
  if(voice)utterance.voice=voice;
  activeUtterance=utterance;
  utterance.onstart=()=>panel.querySelector('.narration-status').textContent='Đang đọc thuyết minh…';
