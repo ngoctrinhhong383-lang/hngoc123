@@ -385,6 +385,51 @@ body:before{display:none!important}
  .slide .heritage-corners{inset:12px!important}
 }
 
+
+/* COLOR + ORNAMENT ENHANCEMENT — decorative presentation, not a museum theme */
+:root{--ornament-jade:#477b68;--ornament-teal:#397b83;--ornament-rose:#b95753;--ornament-saffron:#d7a64b}
+.slide:not(.cover){
+ background-image:
+  radial-gradient(ellipse at 4% 8%,#d9b35b25,transparent 26%),
+  radial-gradient(ellipse at 96% 92%,#4b8c7920,transparent 28%),
+  linear-gradient(135deg,#fffaf0,#f7ecd8 58%,#fff7e8)!important;
+}
+.slide:nth-of-type(4n+1):not(.cover){background-image:radial-gradient(ellipse at 0 0,#d8ad592b,transparent 34%),linear-gradient(135deg,#fff8e8,#f3e3c3)!important}
+.slide:nth-of-type(4n+2):not(.cover){background-image:radial-gradient(ellipse at 100% 0,#4e8e7b22,transparent 34%),linear-gradient(135deg,#f8f4e7,#e9eee0)!important}
+.slide:nth-of-type(4n+3):not(.cover){background-image:radial-gradient(ellipse at 0 100%,#b9575320,transparent 35%),linear-gradient(135deg,#fff5e9,#f1dfd0)!important}
+.slide:nth-of-type(4n):not(.cover){background-image:radial-gradient(ellipse at 100% 100%,#4b829022,transparent 35%),linear-gradient(135deg,#f5f1df,#e8e6d3)!important}
+.slide .heritage-corners{inset:19px!important;opacity:1!important}
+.slide .heritage-corners:before{display:block!important;inset:4px!important;border:1px solid #c49a4a!important;box-shadow:inset 0 0 0 3px #d8b66c22,0 0 0 1px #fff7e5!important;opacity:.72!important}
+.slide .heritage-corners:after{display:block!important;inset:12px!important;border:0!important;opacity:.7!important;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 14px,#bd944d66 14px 15px,transparent 15px 29px) top/100% 4px no-repeat,
+ repeating-linear-gradient(90deg,transparent 0 14px,#bd944d66 14px 15px,transparent 15px 29px) bottom/100% 4px no-repeat,
+ repeating-linear-gradient(0deg,transparent 0 14px,#bd944d55 14px 15px,transparent 15px 29px) left/4px 100% no-repeat,
+ repeating-linear-gradient(0deg,transparent 0 14px,#bd944d55 14px 15px,transparent 15px 29px) right/4px 100% no-repeat;
+}
+.slide .heritage-corners span{font-size:clamp(40px,5vw,68px)!important;color:#b4873e!important;text-shadow:0 1px 0 #fff7df,0 4px 12px #7c552b44!important;filter:drop-shadow(0 0 5px #e4c77b55)}
+.slide .heritage-seal{opacity:.22!important;animation:sealDrift 24s ease-in-out infinite alternate}
+.slide .heritage-seal.motif-0{color:#b4873e!important;opacity:.23!important}
+.slide .heritage-seal.motif-1{color:#a63e43!important;opacity:.2!important}
+.slide .heritage-seal.motif-2{color:#47816d!important;opacity:.23!important}
+.slide .heritage-seal.motif-3{color:#477e91!important;opacity:.2!important}
+@keyframes sealDrift{from{translate:0 0;rotate:-3deg}to{translate:0 -9px;rotate:3deg}}
+.slide h2:before{color:#b78b43!important;text-shadow:0 0 9px #e2c47b88}
+.slide h2:after{background:linear-gradient(90deg,#9e2632,#d7a64b,#477b68,#397b83,transparent)!important}
+.eyebrow{border-color:#c6a45f!important;background:linear-gradient(90deg,#fff5dc,#f4e3bb,#e7eee0,#fff5dc)!important}
+.visual{background:linear-gradient(135deg,#9e2632,#d7a64b 24%,#477b68 52%,#397b83 76%,#9e2632)!important}
+.slide .card{border-color:#d0b77d!important;background:linear-gradient(145deg,#fffdf6,#f6ecd7)!important}
+.slide .card:nth-child(3n+2){border-left-color:#477b68!important}
+.slide .card:nth-child(3n){border-left-color:#b95753!important}
+.heritage-motion span{opacity:.0;filter:drop-shadow(0 0 8px #d7b66c66);text-shadow:0 0 12px #d7b66c88!important}
+.heritage-motion span:nth-child(odd){color:#c49a4a!important}
+.heritage-motion span:nth-child(even){color:#5b927c!important}
+@media(prefers-reduced-motion:reduce){.slide .heritage-seal{animation:none!important}}
+@media(max-width:760px){
+ .slide .heritage-corners:after{opacity:.35!important}
+ .slide .heritage-seal{animation:none!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
