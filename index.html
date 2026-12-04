@@ -354,24 +354,33 @@ const narrationButton=document.getElementById('narrate');
 let activeUtterance=null;
 let autoPresentation=false;
 let vietnameseVoices=[];
+function orderedVietnameseVoices(){
+ return [...vietnameseVoices].sort((a,b)=>{
+  const score=v=>(/^vi[-_]VN$/i.test(v.lang)?10:0)+(/hoai.?my/i.test(v.name)?8:0)+(/google.*(vietnam|tiếng việt)|(vietnam|tiếng việt).*google/i.test(v.name)?7:0)+(/vietnamese|tiếng việt/i.test(v.name)?5:0)+(v.localService?1:0);
+  return score(b)-score(a);
+ });
+}
 function refreshVietnameseVoices(){
  if(!('speechSynthesis'in window))return;
- const all=window.speechSynthesis.getVoices();
- vietnameseVoices=all.filter(v=>/^vi([_-]|$)/i.test(v.lang)||/vietnamese|tiếng việt/i.test(v.name));
+ vietnameseVoices=window.speechSynthesis.getVoices().filter(v=>/^vi([_-]|$)/i.test(v.lang)||/vietnamese|tiếng việt/i.test(v.name));
  document.querySelectorAll('.narration-voice').forEach(select=>{
   const previous=select.value;
   select.innerHTML='';
-  const auto=document.createElement('option');auto.value='';auto.textContent='Tự động chọn giọng tiếng Việt';select.appendChild(auto);
-  const ordered=[...vietnameseVoices].sort((a,b)=>{
-   const score=v=>(/^vi[-_]VN$/i.test(v.lang)?5:0)+(/hoai.?my|an|linh|vietnam/i.test(v.name)?2:0)+(v.localService?1:0);
-   return score(b)-score(a);
-  });
+  const auto=document.createElement('option');auto.value='';auto.textContent='Tự chọn giọng Việt tự nhiên nhất';select.appendChild(auto);
+  const ordered=orderedVietnameseVoices();
   ordered.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=v.name+' · '+v.lang;select.appendChild(option);});
-  if(ordered.some(v=>v.name===previous))select.value=previous;
-  else select.value='';
+  select.value=ordered.some(v=>v.name===previous)?previous:'';
+  if(!ordered.length){const unavailable=document.createElement('option');unavailable.disabled=true;unavailable.textContent='Thiết bị chưa cài giọng Tiếng Việt';select.appendChild(unavailable);}
  });
 }
-if('speechSynthesis'in window){refreshVietnameseVoices();window.speechSynthesis.addEventListener?.('voiceschanged',refreshVietnameseVoices);}
+if('speechSynthesis'in window){
+ refreshVietnameseVoices();
+ window.speechSynthesis.addEventListener?.('voiceschanged',refreshVietnameseVoices);
+ window.speechSynthesis.onvoiceschanged=refreshVietnameseVoices;
+ // Chrome đôi khi tải danh sách giọng đọc chậm sau khi trang đã mở.
+ let voiceChecks=0;
+ const voiceLoader=setInterval(()=>{refreshVietnameseVoices();voiceChecks++;if(vietnameseVoices.length||voiceChecks>=15)clearInterval(voiceLoader);},500);
+}
 function cleanNarrationText(value){return (value||'').replace(/\\s+/g,' ').replace(/\\s+([,.;!?])/g,'$1').trim();}
 const narrationOpeners=[
 "Thưa thầy cô và các bạn, lịch sử không chỉ nằm lại trong những trang sách. Lịch sử là ký ức của dân tộc, là hành trình để mỗi chúng ta hiểu mình đến từ đâu và vì sao cần trân trọng hiện tại.",
@@ -447,16 +456,13 @@ function speakCurrentSlide(autoRun=false){
  utterance.lang='vi-VN';utterance.rate=1;utterance.pitch=1;
  const voiceSelect=panel.querySelector('.narration-voice');
  const selectedVoice=voiceSelect?.value;
- const ordered=[...vietnameseVoices].sort((a,b)=>{
-  const score=v=>(/^vi[-_]VN$/i.test(v.lang)?5:0)+(/hoai.?my|an|linh|vietnam/i.test(v.name)?2:0)+(v.localService?1:0);
-  return score(b)-score(a);
- });
+ const ordered=orderedVietnameseVoices();
  const voice=selectedVoice?vietnameseVoices.find(v=>v.name===selectedVoice):ordered[0];
  if(voice){utterance.voice=voice;utterance.lang=voice.lang||'vi-VN';}
  activeUtterance=utterance;
  const status=panel.querySelector('.narration-status');
- if(!voice)status.textContent='Thiết bị chưa có giọng đọc tiếng Việt. Trình duyệt sẽ thử đọc bằng ngôn ngữ vi-VN; nếu vẫn sai giọng, hãy cài thêm giọng Tiếng Việt trong cài đặt hệ điều hành.';
- utterance.onstart=()=>{if(voice)status.textContent='Đang đọc bằng giọng tiếng Việt: '+voice.name;};
+ if(!voice)status.textContent='Không tìm thấy giọng Tiếng Việt trên máy. Trình duyệt không thể tự tạo giọng người Việt; hãy cài giọng Tiếng Việt trong Windows rồi tải lại trang.';
+ utterance.onstart=()=>{status.textContent=voice?'Đang đọc bằng giọng tiếng Việt: '+voice.name:'Máy chưa có giọng Việt nên giọng đọc có thể không chuẩn.';};
  utterance.onend=()=>{panel.querySelector('.narration-status').textContent='Đã đọc xong slide này.';activeUtterance=null;if(autoRun){if(i<slides.length-1){show(i+1,true);setTimeout(()=>speakCurrentSlide(true),500);}else{autoPresentation=false;panel.querySelector('.narration-status').textContent='🎉 Đã thuyết minh hết toàn bộ slide.';}}};
  utterance.onerror=(event)=>{activeUtterance=null;if(event&&event.error==='canceled')return;panel.querySelector('.narration-status').textContent='Không thể phát âm thanh. M có thể đọc phần thuyết minh hiển thị bên trên.';autoPresentation=false;};
  window.speechSynthesis.speak(utterance);
