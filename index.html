@@ -361,10 +361,14 @@ function refreshVietnameseVoices(){
  document.querySelectorAll('.narration-voice').forEach(select=>{
   const previous=select.value;
   select.innerHTML='';
-  const auto=document.createElement('option');auto.value='';auto.textContent='Giọng tự nhiên nhất có sẵn';select.appendChild(auto);
-  vietnameseVoices.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=v.name+' · '+v.lang;select.appendChild(option);});
-  if(vietnameseVoices.some(v=>v.name===previous))select.value=previous;
-  else{select.value='';}
+  const auto=document.createElement('option');auto.value='';auto.textContent='Tự động chọn giọng tiếng Việt';select.appendChild(auto);
+  const ordered=[...vietnameseVoices].sort((a,b)=>{
+   const score=v=>(/^vi[-_]VN$/i.test(v.lang)?5:0)+(/hoai.?my|an|linh|vietnam/i.test(v.name)?2:0)+(v.localService?1:0);
+   return score(b)-score(a);
+  });
+  ordered.forEach(v=>{const option=document.createElement('option');option.value=v.name;option.textContent=v.name+' · '+v.lang;select.appendChild(option);});
+  if(ordered.some(v=>v.name===previous))select.value=previous;
+  else select.value='';
  });
 }
 if('speechSynthesis'in window){refreshVietnameseVoices();window.speechSynthesis.addEventListener?.('voiceschanged',refreshVietnameseVoices);}
@@ -426,7 +430,7 @@ function stopNarration(){autoPresentation=false;const topButton=document.getElem
 function updateNarrationPanel(){
  const slide=slides[i];if(!slide)return;
  let panel=slide.querySelector('.narration-panel');
- if(!panel){panel=document.createElement('section');panel.className='narration-panel';panel.innerHTML='<div class="narration-heading">🎙 Thuyết minh slide này</div><p class="narration-text"></p><div class="narration-actions"><label style="font:600 .85rem system-ui,sans-serif">Chọn giọng đọc <select class="narration-voice" aria-label="Chọn giọng đọc tiếng Việt" style="max-width:240px;padding:7px;border:1px solid #c9ac70;border-radius:6px;background:#fffdf8"><option value="">Giọng tự nhiên nhất có sẵn</option></select></label><button type="button" class="narration-play">▶ Bắt đầu thuyết minh tự chạy</button><button type="button" class="narration-pause">Ⅱ Tạm dừng</button><button type="button" class="narration-stop">■ Dừng</button><span class="narration-status" aria-live="polite">Chọn giọng đọc tiếng Việt có sẵn trên thiết bị để nghe tự nhiên hơn.</span></div>';slide.appendChild(panel);
+ if(!panel){panel=document.createElement('section');panel.className='narration-panel';panel.innerHTML='<div class="narration-heading">🎙 Thuyết minh slide này</div><p class="narration-text"></p><div class="narration-actions"><label style="font:600 .85rem system-ui,sans-serif">Chọn giọng đọc <select class="narration-voice" aria-label="Chọn giọng đọc tiếng Việt" style="max-width:240px;padding:7px;border:1px solid #c9ac70;border-radius:6px;background:#fffdf8"><option value="">Giọng tự nhiên nhất có sẵn</option></select></label><button type="button" class="narration-play">▶ Bắt đầu thuyết minh tự chạy</button><button type="button" class="narration-pause">Ⅱ Tạm dừng</button><button type="button" class="narration-stop">■ Dừng</button><span class="narration-status" aria-live="polite">Ưu tiên tự động chọn giọng đọc tiếng Việt có sẵn trên thiết bị.</span></div>';slide.appendChild(panel);
  panel.querySelector('.narration-play').addEventListener('click',()=>{autoPresentation=true;speakCurrentSlide(true);});
  panel.querySelector('.narration-pause').addEventListener('click',()=>{if('speechSynthesis'in window){window.speechSynthesis.pause();panel.querySelector('.narration-status').textContent='Đã tạm dừng.';}});
  panel.querySelector('.narration-stop').addEventListener('click',stopNarration);
@@ -443,10 +447,16 @@ function speakCurrentSlide(autoRun=false){
  utterance.lang='vi-VN';utterance.rate=1;utterance.pitch=1;
  const voiceSelect=panel.querySelector('.narration-voice');
  const selectedVoice=voiceSelect?.value;
- const voice=selectedVoice?vietnameseVoices.find(v=>v.name===selectedVoice):null;
- if(voice)utterance.voice=voice;
+ const ordered=[...vietnameseVoices].sort((a,b)=>{
+  const score=v=>(/^vi[-_]VN$/i.test(v.lang)?5:0)+(/hoai.?my|an|linh|vietnam/i.test(v.name)?2:0)+(v.localService?1:0);
+  return score(b)-score(a);
+ });
+ const voice=selectedVoice?vietnameseVoices.find(v=>v.name===selectedVoice):ordered[0];
+ if(voice){utterance.voice=voice;utterance.lang=voice.lang||'vi-VN';}
  activeUtterance=utterance;
- utterance.onstart=()=>panel.querySelector('.narration-status').textContent='Đang đọc thuyết minh…';
+ const status=panel.querySelector('.narration-status');
+ if(!voice)status.textContent='Thiết bị chưa có giọng đọc tiếng Việt. Trình duyệt sẽ thử đọc bằng ngôn ngữ vi-VN; nếu vẫn sai giọng, hãy cài thêm giọng Tiếng Việt trong cài đặt hệ điều hành.';
+ utterance.onstart=()=>{if(voice)status.textContent='Đang đọc bằng giọng tiếng Việt: '+voice.name;};
  utterance.onend=()=>{panel.querySelector('.narration-status').textContent='Đã đọc xong slide này.';activeUtterance=null;if(autoRun){if(i<slides.length-1){show(i+1,true);setTimeout(()=>speakCurrentSlide(true),500);}else{autoPresentation=false;panel.querySelector('.narration-status').textContent='🎉 Đã thuyết minh hết toàn bộ slide.';}}};
  utterance.onerror=(event)=>{activeUtterance=null;if(event&&event.error==='canceled')return;panel.querySelector('.narration-status').textContent='Không thể phát âm thanh. M có thể đọc phần thuyết minh hiển thị bên trên.';autoPresentation=false;};
  window.speechSynthesis.speak(utterance);
