@@ -285,6 +285,31 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
 @media(max-width:760px){.slide .heritage-seal{width:100px;right:16px;top:32px;opacity:.1}.slide.cover .heritage-seal{width:145px;top:20%;right:5%}.slide .heritage-corners{inset:8px}.slide:before{top:15px;left:12%;right:12%}.slide:after{display:none}.slide .card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.slide .card{transition:none}}
 
+
+/* FIX CUỐI: bảo đảm chữ trên mọi slide luôn hiển thị rõ và không bị lớp trang trí che */
+html,body{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+main,#deck{height:auto!important;min-height:0!important;overflow:visible!important}
+.slide{box-sizing:border-box!important;height:auto!important;max-height:none!important;min-height:calc(100vh - 95px)!important;overflow:visible!important;isolation:isolate}
+.slide.active{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:clamp(10px,1.5vh,18px)!important;overflow:visible!important}
+.slide>*:not(.heritage-seal):not(.heritage-corners){position:relative;z-index:1}
+.slide .heritage-seal{z-index:-1!important}
+.slide .heritage-corners{z-index:0!important;pointer-events:none}
+.slide h1,.slide h2,.slide p,.slide li,.slide .lead,.slide .facts,.slide .cards,.slide .card,.slide .quote,.slide .caption{height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.slide .cards,.slide .layout,.slide .copy,.slide .visual{min-width:0!important;min-height:0!important;overflow:visible!important}
+.slide .card{overflow:visible!important;overflow-wrap:anywhere!important}
+.slide.chapter{color:#4b3024!important;background:linear-gradient(110deg,#f6edda 0 60%,#e5d0a1 60% 100%)!important}
+.slide.chapter h1,.slide.chapter h2{color:#7f202b!important;text-shadow:0 1px 0 #fff8e9!important}
+.slide.chapter .eyebrow{color:#8d682d!important}
+.slide.chapter .lead{color:#5f4634!important}
+@media(max-width:760px){
+ .slide{padding:34px 22px 54px!important;min-height:calc(100vh - 70px)!important}
+ .slide.active{gap:12px!important}
+ .slide .layout{grid-template-columns:minmax(0,1fr)!important}
+ .slide .cards{grid-template-columns:minmax(0,1fr)!important}
+ .slide h1,.slide h2{max-width:100%!important;overflow-wrap:anywhere!important}
+ .slide .visual img{max-height:42vh!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
