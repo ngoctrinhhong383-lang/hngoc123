@@ -247,11 +247,18 @@ header .brand{letter-spacing:.17em;text-shadow:0 2px 12px #e3bf6b66}
 @media(max-width:480px){.museum-modal-grid,.museum-room-grid{grid-template-columns:1fr}.museum-dialog{padding:22px 16px}}
 @media(prefers-reduced-motion:reduce){.museum-station,.exhibit-card,#museum-open{transition:none!important}}
 
+
+/* Readability fix: prevent slide text from being clipped. */
+.slide{overflow:visible!important;height:auto!important;max-height:none!important;min-height:calc(100vh - 80px)}
+.slide.active{overflow:visible!important}
+.slide h1,.slide h2,.slide p,.slide li,.slide .card,.slide .quote{max-height:none!important;overflow:visible!important;text-overflow:clip!important}
+.slide .layout,.slide .cards,.slide .copy,.slide .visual{min-height:0;overflow:visible!important}
+@media(max-width:760px){.slide{min-height:calc(100vh - 70px);padding-bottom:42px!important}.slide .layout{grid-template-columns:minmax(0,1fr)!important}.slide h2{overflow-wrap:anywhere!important}}
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
 <main id="deck">
-<section class="slide active cover"><div class="eyebrow">Hành trình qua hơn 2.000 năm lịch sử</div><h1>LỊCH SỬ<br>VIỆT NAM</h1><p class="lead">Từ buổi đầu dựng nước đến thời đại hội nhập — hành trình hình thành bản sắc, bảo vệ độc lập và xây dựng đất nước.</p><p class="date">BÀI THUYẾT TRÌNH 39 SLIDE</p><p class="navhint">Dùng ← → hoặc nút điều hướng để trình chiếu · Nhấn F để toàn màn hình</p></section>
+<section class="slide active cover"><div class="eyebrow">Hành trình qua hơn 2.000 năm lịch sử</div><h1>LỊCH SỬ<br>VIỆT NAM</h1><p class="lead">Từ buổi đầu dựng nước đến thời đại hội nhập — hành trình hình thành bản sắc, bảo vệ độc lập và xây dựng đất nước.</p></section>
 <section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div></section>
 
  
