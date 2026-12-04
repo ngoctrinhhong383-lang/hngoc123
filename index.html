@@ -430,6 +430,51 @@ body:before{display:none!important}
  .slide .heritage-seal{animation:none!important}
 }
 
+
+/* High-contrast typography repair: decorative colors must never wash out text */
+.slide:not(.cover){
+ color:#30231d!important;
+ background-color:#fff8e8!important;
+}
+.slide:not(.cover) h1,.slide:not(.cover) h2,
+.slide:not(.cover) h3,.slide:not(.cover) .card b{
+ color:#842631!important;
+ opacity:1!important;
+ text-shadow:none!important;
+}
+.slide:not(.cover) .eyebrow{
+ color:#684719!important;
+ background:#f4e4bf!important;
+ border:1px solid #b78b43!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+.slide:not(.cover) p,.slide:not(.cover) li,
+.slide:not(.cover) .lead,.slide:not(.cover) .copy,
+.slide:not(.cover) .caption,.slide:not(.cover) .quote,
+.slide:not(.cover) .card,.slide:not(.cover) .facts{
+ color:#302820!important;
+ opacity:1!important;
+ text-shadow:none!important;
+}
+.slide:not(.cover) .lead{color:#51402f!important}
+.slide:not(.cover) .caption{color:#62513f!important}
+.slide:not(.cover) .quote{background:#f1e3c6!important;border-left-color:#8e2933!important}
+.slide:not(.cover) .card{
+ background:#fffaf0!important;
+ border-color:#c9ad76!important;
+ box-shadow:0 5px 15px #49301c14!important;
+}
+.slide:not(.cover) .visual{color:#30231d!important}
+.slide:not(.cover) .heritage-seal{opacity:.09!important}
+.slide:not(.cover) .heritage-corners span{opacity:.72!important}
+.slide.cover h1{color:#ffe3a0!important;text-shadow:0 3px 12px #1d0d0b!important}
+.slide.cover .lead,.slide.cover p{color:#fff2d8!important;text-shadow:0 2px 8px #1c0d0b!important}
+.slide.cover .eyebrow{color:#76501d!important;text-shadow:none!important}
+@media(max-width:760px){
+ .slide:not(.cover) p,.slide:not(.cover) li,.slide:not(.cover) .lead{color:#302820!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
