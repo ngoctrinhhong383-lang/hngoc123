@@ -652,6 +652,29 @@ header button{background:#8d2025!important;border:1px solid #e5bd69!important}
  .slide.cover:after{inset:8px}
 }
 
+
+/* COVER: fit exactly in the first viewport; no page scrolling on slide 1 */
+html:has(.slide.cover.active),body:has(.slide.cover.active){height:100%;overflow:hidden!important}
+body:has(.slide.cover.active) footer{display:none!important}
+body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!important}
+.slide.cover.active{
+  height:calc(100svh - 80px)!important;
+  min-height:calc(100svh - 80px)!important;
+  max-height:calc(100svh - 80px)!important;
+  padding:clamp(18px,4vh,48px) clamp(18px,6vw,80px)!important;
+  overflow:hidden!important;
+  gap:clamp(8px,2vh,22px)!important;
+}
+.slide.cover.active .eyebrow{font-size:clamp(12px,1.5vw,17px)!important;margin:0!important}
+.slide.cover.active h1{font-size:clamp(2.7rem,7vw,6rem)!important;line-height:1.04!important;margin:0!important}
+.slide.cover.active .lead{font-size:clamp(14px,1.55vw,21px)!important;line-height:1.5!important;margin:0 auto!important;max-width:850px}
+@media(max-width:760px){
+ body:has(.slide.cover.active) #deck{height:calc(100svh - 70px)}
+ .slide.cover.active{height:calc(100svh - 70px)!important;min-height:calc(100svh - 70px)!important;max-height:calc(100svh - 70px)!important;padding:20px 16px!important}
+ .slide.cover.active h1{font-size:clamp(2.5rem,12vw,4.2rem)!important}
+ .slide.cover.active .lead{font-size:14px!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
