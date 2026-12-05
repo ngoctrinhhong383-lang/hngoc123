@@ -895,13 +895,19 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
  .slide.cover .cover-flags .flag-right{width:62px!important;right:5%!important;top:63%!important}
 }
 
+
+/* Final cover cleanup: no center flag, presenter credit or curled glyph ornaments */
+.slide.cover .cover-topline{justify-content:space-between!important}
+.slide.cover .cover-flags .flag-center{display:none!important}
+.slide.cover .cover-ornament{display:none!important}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
 <main id="deck">
 <section class="slide active cover">
- <div class="cover-topline"><span>BÀI THUYẾT TRÌNH</span><span>NGƯỜI THUYẾT TRÌNH: GIA BẢO</span><span>MÔN LỊCH SỬ</span></div>
- <div class="cover-ornament" aria-hidden="true">❧</div>
+ <div class="cover-topline"><span>BÀI THUYẾT TRÌNH</span><span>MÔN LỊCH SỬ</span></div>
+
  <svg class="cover-heritage-art" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
   <defs><g id="bird"><path d="M0 22Q22 -2 48 16Q72 -5 98 18Q75 10 51 34Q25 9 0 22Z"/></g><g id="cloud"><path d="M0 34Q-8 12 16 12Q20 -10 43 2Q58 -12 70 8Q95 3 92 25Q111 32 95 45H12Q-3 44 0 34Z"/></g></defs>
   <g fill="#ffe7a0" opacity=".22"><use href="#bird" x="170" y="170" transform="translate(170 170) scale(1.4)"/><use href="#bird" transform="translate(1260 205) scale(1.1)"/><use href="#bird" transform="translate(1120 135) scale(.65)"/></g>
@@ -938,14 +944,11 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
    <path d="M-130 302L0 210L130 302" fill="none" stroke="#ffdc82" stroke-width="13"/>
    <path d="M-385 410H385" stroke="#ffdc82" stroke-width="12"/>
   </g>
-  <path d="M800 255V20" stroke="#5b2921" stroke-width="9"/>
-  <path d="M808 30L965 65L808 108Z" fill="#d71920" stroke="#ffdc82" stroke-width="5"/>
-  <path d="M874 54l12 27 29 2-23 18 8 29-26-17-25 17 8-29-23-18 30-2z" fill="#ffdf78"/>
   <g fill="none" stroke="#ffe7a0" stroke-width="5" opacity=".65"><path d="M0 465Q120 370 240 465T480 465"/><path d="M1120 465Q1240 370 1360 465T1600 465"/></g>
  </svg>
- <div class="cover-flags" aria-label="Ba lá cờ Việt Nam">
+ <div class="cover-flags" aria-label="Hai lá cờ Việt Nam">
  <svg class="flag-side flag-left" viewBox="0 0 240 170" aria-hidden="true"><path d="M18 0V168" stroke="#6a3824" stroke-width="7"/><path d="M25 12L224 28V145L25 130Z" fill="#d71920" stroke="#ffd879" stroke-width="4"/><path d="M125 49l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#ffdf70"/></svg>
- <svg class="flag-center" viewBox="0 0 300 210" aria-label="Cờ đỏ sao vàng ở chính giữa"><path d="M22 0V205" stroke="#5c2b20" stroke-width="9"/><path d="M31 12L280 40V176L31 148Z" fill="#d71920" stroke="#ffe08a" stroke-width="5"/><path d="M157 61l14 31 35 3-27 22 9 34-31-19-30 19 9-34-28-22 36-3z" fill="#ffdf70"/></svg>
+
  <svg class="flag-side flag-right" viewBox="0 0 240 170" aria-hidden="true"><path d="M18 0V168" stroke="#6a3824" stroke-width="7"/><path d="M25 12L224 28V145L25 130Z" fill="#d71920" stroke="#ffd879" stroke-width="4"/><path d="M125 49l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#ffdf70"/></svg>
 </div>
  <svg class="cover-drum" viewBox="0 0 600 600" aria-label="Trống đồng Đông Sơn lớn đang xoay" role="img">
