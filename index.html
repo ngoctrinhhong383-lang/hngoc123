@@ -902,6 +902,11 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 .slide.cover .cover-ornament{display:none!important}
 
 
+
+/* Hard-fix slide visibility: exactly one direct slide is visible at a time. */
+#deck>.slide{display:none!important}
+#deck>.slide.active{display:flex!important}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
