@@ -864,6 +864,37 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 }
 @media(prefers-reduced-motion:reduce){.slide.cover .drum-spin,.slide.cover .cover-flags svg,.slide.cover .cover-bird-highlight,.slide.cover .cover-bottom-caption:before{animation:none!important}}
 
+
+/* Keep all three flags clear of the two-line title and subtitle */
+.slide.cover .cover-main{position:relative!important;z-index:8!important}
+.slide.cover .cover-main h1{position:relative!important;z-index:9!important}
+.slide.cover .cover-main p{position:relative!important;z-index:9!important}
+.slide.cover .cover-drum{z-index:1!important;top:19%!important;width:clamp(330px,45vw,620px)!important;opacity:.22!important}
+.slide.cover .cover-flags{z-index:6!important}
+.slide.cover .cover-flags .flag-center{
+ width:clamp(105px,12vw,165px)!important;
+ left:50%!important;top:72%!important;
+ transform:translateX(-50%)!important;
+}
+.slide.cover .cover-flags .flag-left{
+ width:clamp(78px,9vw,120px)!important;
+ left:9%!important;top:62%!important;
+ transform:rotate(-5deg)!important;
+}
+.slide.cover .cover-flags .flag-right{
+ width:clamp(78px,9vw,120px)!important;
+ right:9%!important;top:62%!important;
+ transform:scaleX(-1) rotate(-5deg)!important;
+}
+.slide.cover .cover-landscape{z-index:2!important}
+.slide.cover .cover-bottom-caption{z-index:10!important}
+@media(max-width:760px){
+ .slide.cover .cover-drum{width:clamp(250px,72vw,400px)!important;top:25%!important;opacity:.18!important}
+ .slide.cover .cover-flags .flag-center{width:94px!important;top:73%!important}
+ .slide.cover .cover-flags .flag-left{width:62px!important;left:5%!important;top:63%!important}
+ .slide.cover .cover-flags .flag-right{width:62px!important;right:5%!important;top:63%!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
