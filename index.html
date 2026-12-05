@@ -539,6 +539,75 @@ body:before{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.slide .heritage-seal{animation:none!important}}
 
+
+/* CINEMATIC SUNRISE VIETNAM — visual direction based on the user's Canva video */
+:root{--ink:#39221d;--red:#a51f25;--gold:#e9b957}
+body{background:#f5e7ca!important}
+header{background:linear-gradient(90deg,#79151d,#a92324 55%,#6f171c)!important;border:0!important;box-shadow:0 5px 22px #45131555!important}
+header .brand,header button{color:#fff1cf!important}
+header button{background:#8d2025!important;border:1px solid #e5bd69!important}
+.progress{background:#4d171a!important}.bar{background:linear-gradient(90deg,#f6d27c,#e99b3b,#fff0bb)!important}
+.slide:not(.cover){
+ background:
+  radial-gradient(ellipse at 50% 0%,#ffe6a8 0,transparent 48%),
+  linear-gradient(145deg,#fff8e8,#f5e4c2 62%,#edcf9a)!important;
+ border:2px solid #bd8b3e!important;
+ box-shadow:0 14px 38px #57251c28!important;
+}
+.slide:not(.cover):before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;
+ background:
+ radial-gradient(circle at 50% 50%,transparent 0 34%,#b47a2b 34.15% 34.3%,transparent 34.5%),
+ repeating-conic-gradient(from 0deg at 50% 50%,#a9783210 0deg 2deg,transparent 2deg 15deg);
+}
+.slide:not(.cover) h2{color:#92212a!important}
+.slide:not(.cover) h2:after{background:linear-gradient(90deg,#9e2028,#e5a53e,#d8bd79,transparent)!important}
+.slide .heritage-corners{inset:14px!important}
+.slide .heritage-corners:before{border:2px solid #bd8b3e!important;box-shadow:inset 0 0 0 3px #fff3d5,inset 0 0 0 5px #b77b3155!important}
+.slide .heritage-corners span{color:#a33a28!important;text-shadow:0 1px #fff1c9,0 4px 12px #7a341c55!important}
+.slide .visual{background:linear-gradient(135deg,#9e2028,#e4a943,#fff0c5,#b47d35)!important;border:2px solid #c18b3c!important}
+.slide .card{background:linear-gradient(145deg,#fffaf0,#f4e4c7)!important;border-color:#c99c52!important}
+.slide .card b{color:#92212a!important}
+.slide .eyebrow{color:#7e4a1f!important;background:#f5e5c5!important;border-color:#c99b4c!important}
+.slide.cover{
+ min-height:calc(100vh - 80px)!important;
+ justify-content:center!important;align-items:center!important;text-align:center!important;
+ padding:8vh 8vw 10vh!important;
+ color:#fff1ce!important;
+ background:
+  radial-gradient(ellipse at 50% 72%,#ffe18b 0,#f6a13e 20%,transparent 48%),
+  radial-gradient(ellipse at 50% 0%,#f45a20 0,#c72d20 42%,transparent 72%),
+  linear-gradient(180deg,#a51020 0%,#d43c20 48%,#f18a32 76%,#ffd47a 100%)!important;
+ border:5px double #e9c16d!important;
+ box-shadow:inset 0 0 0 7px #fff0c5,inset 0 0 0 10px #9f2027,0 20px 55px #5d211d55!important;
+}
+.slide.cover:before{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.62;
+ background:
+  radial-gradient(circle at 50% 72%,transparent 0 18%,#ffe7a055 18.2% 18.5%,transparent 18.8% 27%,#ffe7a044 27.2% 27.5%,transparent 27.8% 38%,#ffe7a033 38.2% 38.5%,transparent 38.8%),
+  repeating-conic-gradient(from -4deg at 50% 72%,#fff0c322 0deg 2deg,transparent 2deg 14deg),
+  linear-gradient(90deg,transparent 0 8%,#ffd47a22 8.2% 8.5%,transparent 8.8% 91%,#ffd47a22 91.2% 91.5%,transparent 91.8%);
+}
+.slide.cover:after{
+ content:"";position:absolute;inset:18px;z-index:0;pointer-events:none;
+ border:1px solid #ffe5a577;
+ background:
+  linear-gradient(110deg,transparent 0 7%,#ffe4a433 7.2% 7.5%,transparent 7.8% 92%,#ffe4a433 92.2% 92.5%,transparent 92.8%);
+}
+.slide.cover>*{position:relative;z-index:1}
+.slide.cover .eyebrow{color:#7c271c!important;background:#ffe8b8dd!important;border:1px solid #ffdf91!important;box-shadow:0 3px 15px #651b1d33}
+.slide.cover h1{color:#fff0bd!important;font-family:'Noto Serif',Georgia,serif!important;font-size:clamp(3.8rem,10vw,8rem)!important;line-height:1.12!important;letter-spacing:.025em!important;text-shadow:0 3px 0 #a32a1e,0 8px 22px #5b1719aa!important}
+.slide.cover .lead{color:#fff4dc!important;max-width:850px!important;text-shadow:0 2px 9px #641d18!important;font-size:clamp(1.05rem,2vw,1.4rem)!important}
+.slide.cover .date{background:#8d1d24!important;border:1px solid #f4cf78!important;color:#fff1cf!important}
+.slide.cover .heritage-corners span{color:#ffe1a0!important;text-shadow:0 2px 8px #74191d!important}
+.slide.cover .heritage-seal{opacity:.25!important;color:#ffe4a1!important}
+.heritage-motion span{color:#e8b95e!important;text-shadow:0 0 12px #ffe6a1!important}
+@media(max-width:760px){
+ .slide.cover{min-height:calc(100vh - 70px)!important;padding:7vh 7vw 9vh!important}
+ .slide.cover h1{font-size:clamp(3rem,14vw,5rem)!important}
+}
+@media(prefers-reduced-motion:reduce){.slide.cover:before{animation:none!important}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
