@@ -801,6 +801,20 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
  .slide.cover:after{inset:8px}
 }
 
+
+/* Visible flag, rotating Dong Son drum and animated firelight */
+.slide.cover .cover-flag{position:absolute!important;z-index:5!important;display:block!important;width:clamp(115px,16vw,225px)!important;height:auto!important;right:clamp(24px,8vw,120px)!important;top:34%!important;filter:drop-shadow(0 8px 12px #641c1680)!important;transform:rotate(-3deg)!important;animation:flag-wave 3s ease-in-out infinite!important;transform-origin:20% 10%!important;pointer-events:none!important}
+.slide.cover .cover-drum{position:absolute!important;z-index:5!important;display:block!important;width:clamp(105px,14vw,190px)!important;height:auto!important;left:clamp(24px,8vw,120px)!important;top:35%!important;filter:drop-shadow(0 8px 14px #641c1680)!important;pointer-events:none!important}
+.slide.cover .drum-spin{transform-box:fill-box;transform-origin:center;animation:heritage-drum-spin 24s linear infinite}
+@keyframes heritage-drum-spin{to{transform:rotate(360deg)}}
+@keyframes flag-wave{0%,100%{transform:rotate(-3deg) skewY(0deg)}50%{transform:rotate(-1deg) skewY(1.2deg)}}
+.slide.cover:before{background:radial-gradient(ellipse at 50% 100%,#fff0a8 0%,#ffb52c88 19%,transparent 48%),repeating-radial-gradient(ellipse at 50% 70%,transparent 0 78px,#ffe7a044 80px 82px,transparent 84px 125px)!important}
+.slide.cover .cover-bottom-caption{bottom:20px!important}
+.slide.cover .cover-bottom-caption:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(78vw,1000px);height:115px;transform:translate(-50%,-40%);background:radial-gradient(ellipse,#fff0a8 0%,#ffb52c99 30%,#f34a1480 58%,transparent 75%);filter:blur(24px);animation:firelight-pulse 2.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes firelight-pulse{from{opacity:.55;transform:translate(-50%,-40%) scaleX(.9)}to{opacity:1;transform:translate(-50%,-45%) scaleX(1.08)}}
+@media(max-width:760px){.slide.cover .cover-flag{width:clamp(86px,23vw,130px)!important;right:12px!important;top:39%!important}.slide.cover .cover-drum{width:clamp(82px,21vw,120px)!important;left:12px!important;top:39%!important}}
+@media(prefers-reduced-motion:reduce){.slide.cover .drum-spin,.slide.cover .cover-flag,.slide.cover .cover-bottom-caption:before{animation:none!important}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -848,6 +862,21 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
   <path d="M808 30L965 65L808 108Z" fill="#d71920" stroke="#ffdc82" stroke-width="5"/>
   <path d="M874 54l12 27 29 2-23 18 8 29-26-17-25 17 8-29-23-18 30-2z" fill="#ffdf78"/>
   <g fill="none" stroke="#ffe7a0" stroke-width="5" opacity=".65"><path d="M0 465Q120 370 240 465T480 465"/><path d="M1120 465Q1240 370 1360 465T1600 465"/></g>
+ </svg>
+ <svg class="cover-flag" viewBox="0 0 300 210" aria-label="Cờ đỏ sao vàng" role="img">
+  <path d="M22 10V198" stroke="#54251e" stroke-width="8"/><path d="M29 18L270 48V166L29 136Z" fill="#d71920" stroke="#ffd66e" stroke-width="5"/>
+  <path d="M151 58l13 30 33 2-26 21 9 32-29-19-28 19 9-32-26-21 34-2z" fill="#ffdf69"/>
+ </svg>
+ <svg class="cover-drum" viewBox="0 0 300 300" aria-label="Trống đồng Đông Sơn đang xoay" role="img">
+  <g class="drum-spin">
+   <circle cx="150" cy="150" r="137" fill="#a85a25" fill-opacity=".88" stroke="#ffdf83" stroke-width="8"/>
+   <circle cx="150" cy="150" r="119" fill="none" stroke="#ffdf83" stroke-width="4"/>
+   <circle cx="150" cy="150" r="96" fill="none" stroke="#ffdf83" stroke-width="3" stroke-dasharray="5 7"/>
+   <circle cx="150" cy="150" r="66" fill="none" stroke="#ffdf83" stroke-width="4"/>
+   <circle cx="150" cy="150" r="31" fill="#e6a94d" stroke="#ffdf83" stroke-width="4"/>
+   <g stroke="#ffdf83" stroke-width="5"><path d="M150 19V281M19 150H281M57 57L243 243M243 57L57 243"/><path d="M150 84l14 47 47 19-47 14-14 47-14-47-47-14 47-19z" fill="none"/></g>
+   <g fill="#ffdf83"><path d="M150 7l8 18-8 18-8-18zM293 150l-18 8-18-8 18-8zM150 293l-8-18 8-18 8 18zM7 150l18-8 18 8-18 8z"/></g>
+  </g>
  </svg>
  <div class="cover-bottom-caption">ĐỘC LẬP · BẢN SẮC · KHÁT VỌNG</div>
 </section>
