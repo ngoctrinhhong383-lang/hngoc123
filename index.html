@@ -608,6 +608,50 @@ header button{background:#8d2025!important;border:1px solid #e5bd69!important}
 }
 @media(prefers-reduced-motion:reduce){.slide.cover:before{animation:none!important}}
 
+
+/* COVER SLIDE: same rectangular slide frame as every content slide */
+.slide.cover{
+  display:none;
+  min-height:calc(100vh - 95px)!important;
+  max-width:1400px!important;
+  margin:0 auto!important;
+  padding:clamp(38px,6vh,72px) 7vw!important;
+  border:2px solid #bd8b3e!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:0 14px 38px #39261924!important;
+  overflow:hidden!important;
+  justify-content:center!important;
+  align-items:center!important;
+  text-align:center!important;
+  background:
+    radial-gradient(ellipse at 50% 82%,#ffdf83 0,#f6a13e 19%,transparent 48%),
+    radial-gradient(ellipse at 50% 0%,#f45a20 0,#c72d20 42%,transparent 72%),
+    linear-gradient(180deg,#a51020 0%,#d43c20 48%,#f18a32 76%,#ffd47a 100%)!important;
+}
+.slide.cover.active{display:flex!important}
+.slide.cover:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:
+    radial-gradient(circle at 50% 70%,transparent 0 18%,#ffe7a055 18.2% 18.5%,transparent 18.8% 27%,#ffe7a044 27.2% 27.5%,transparent 27.8% 38%,#ffe7a033 38.2% 38.5%,transparent 38.8%),
+    repeating-conic-gradient(from -4deg at 50% 70%,#fff0c322 0deg 2deg,transparent 2deg 14deg);
+}
+.slide.cover:after{
+  content:"";position:absolute;inset:13px;z-index:0;pointer-events:none;
+  border:1px solid #f4d58c88;background:none;
+}
+.slide.cover>*{position:relative;z-index:1}
+.slide.cover h1{font-size:clamp(3rem,7vw,6rem)!important;line-height:1.2!important}
+.slide.cover .heritage-corners{inset:13px!important}
+.slide.cover .heritage-corners:before{display:none!important}
+.slide.cover .heritage-corners:after{display:none!important}
+.slide.cover .heritage-corners span{font-size:clamp(34px,4vw,54px)!important;color:#ffe1a0!important}
+@media(max-width:760px){
+ .slide.cover{min-height:calc(100vh - 70px)!important;padding:34px 22px 54px!important;border:2px solid #bd8b3e!important}
+ .slide.cover h1{font-size:clamp(2.7rem,11vw,4.2rem)!important}
+ .slide.cover:after{inset:8px}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
