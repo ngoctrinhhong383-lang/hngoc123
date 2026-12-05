@@ -781,6 +781,26 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
  .slide.cover .cover-bottom-caption{font-size:8px!important;letter-spacing:.1em!important}
 }
 
+
+/* Additional cinematic Vietnamese heritage ornamentation */
+.slide.cover .cover-heritage-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:0!important;display:block!important;pointer-events:none!important;overflow:visible!important;
+}
+.slide.cover .cover-ornament{z-index:3!important;font-size:clamp(30px,3.5vw,52px)!important;top:10%!important;opacity:.48!important}
+.slide.cover .cover-main{z-index:5!important}
+.slide.cover .cover-landscape{z-index:2!important}
+.slide.cover .cover-bottom-caption{z-index:6!important}
+.slide.cover .cover-topline{z-index:6!important}
+.slide.cover:after{
+ content:"";display:block;position:absolute;inset:12px;z-index:4;pointer-events:none;
+ border:1px solid #ffe5a477;border-radius:4px;
+}
+@media(max-width:760px){
+ .slide.cover .cover-heritage-art{opacity:.72}
+ .slide.cover:after{inset:8px}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -788,6 +808,23 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 <section class="slide active cover">
  <div class="cover-topline"><span>BÀI THUYẾT TRÌNH</span><span>NGƯỜI THUYẾT TRÌNH: GIA BẢO</span><span>MÔN LỊCH SỬ</span></div>
  <div class="cover-ornament" aria-hidden="true">❧</div>
+ <svg class="cover-heritage-art" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+  <defs><g id="bird"><path d="M0 22Q22 -2 48 16Q72 -5 98 18Q75 10 51 34Q25 9 0 22Z"/></g><g id="cloud"><path d="M0 34Q-8 12 16 12Q20 -10 43 2Q58 -12 70 8Q95 3 92 25Q111 32 95 45H12Q-3 44 0 34Z"/></g></defs>
+  <g fill="#ffe7a0" opacity=".22"><use href="#bird" x="170" y="170" transform="translate(170 170) scale(1.4)"/><use href="#bird" transform="translate(1260 205) scale(1.1)"/><use href="#bird" transform="translate(1120 135) scale(.65)"/></g>
+  <g fill="none" stroke="#ffe4a0" stroke-width="3" opacity=".35">
+   <circle cx="800" cy="430" r="285"/><circle cx="800" cy="430" r="265"/><circle cx="800" cy="430" r="245"/>
+   <path d="M800 145V715M515 430H1085M598 228L1002 632M1002 228L598 632"/>
+   <path d="M800 158l22 42 47 7-34 33 8 47-43-22-43 22 8-47-34-33 47-7z"/>
+  </g>
+  <g fill="#ffe7a0" opacity=".36">
+   <use href="#cloud" transform="translate(70 565) scale(2.1)"/><use href="#cloud" transform="translate(1300 560) scale(2.2)"/>
+   <use href="#cloud" transform="translate(300 95) scale(.9)"/><use href="#cloud" transform="translate(1170 90) scale(.9)"/>
+  </g>
+  <g fill="none" stroke="#ffdf8a" stroke-width="5" opacity=".6">
+   <path d="M45 85h110M45 85v110M1555 85h-110M1555 85v110M45 815h110M45 815v-110M1555 815h-110M1555 815v-110"/>
+   <path d="M65 105q35 0 35 35t35 35M1535 105q-35 0-35 35t-35 35M65 795q35 0 35-35t35-35M1535 795q-35 0-35-35t-35-35"/>
+  </g>
+ </svg>
  <div class="cover-main">
   <div class="cover-kicker">HÀNH TRÌNH QUA HƠN 2.000 NĂM LỊCH SỬ</div>
   <h1>LỊCH SỬ<br>VIỆT NAM</h1>
