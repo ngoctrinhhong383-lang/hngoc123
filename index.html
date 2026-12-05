@@ -815,6 +815,55 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 @media(max-width:760px){.slide.cover .cover-flag{width:clamp(86px,23vw,130px)!important;right:12px!important;top:39%!important}.slide.cover .cover-drum{width:clamp(82px,21vw,120px)!important;left:12px!important;top:39%!important}}
 @media(prefers-reduced-motion:reduce){.slide.cover .drum-spin,.slide.cover .cover-flag,.slide.cover .cover-bottom-caption:before{animation:none!important}}
 
+
+/* Match the supplied cover reference: three flags, large rotating drum, fire, bamboo and bird */
+.slide.cover .cover-drum{
+ position:absolute!important;display:block!important;z-index:1!important;
+ width:clamp(300px,47vw,650px)!important;height:auto!important;
+ left:50%!important;top:18%!important;transform:translateX(-50%)!important;
+ opacity:.38!important;filter:drop-shadow(0 8px 18px #67251c55)!important;
+ pointer-events:none!important;
+}
+.slide.cover .drum-spin{transform-box:fill-box;transform-origin:center;animation:heritage-drum-spin 38s linear infinite!important}
+.slide.cover .cover-flags{position:absolute!important;inset:0!important;z-index:5!important;pointer-events:none!important}
+.slide.cover .cover-flags svg{position:absolute!important;display:block!important;height:auto!important;filter:drop-shadow(0 6px 9px #571b1680)!important}
+.slide.cover .cover-flags .flag-center{width:clamp(135px,17vw,230px)!important;left:50%!important;top:47%!important;transform:translateX(-50%)!important;animation:flag-center-wave 3.6s ease-in-out infinite!important;transform-origin:12% 5%!important}
+.slide.cover .cover-flags .flag-left{width:clamp(90px,11vw,150px)!important;left:26%!important;top:49%!important;transform:rotate(-5deg)!important;animation:flag-side-wave 4s ease-in-out infinite!important;transform-origin:10% 5%!important}
+.slide.cover .cover-flags .flag-right{width:clamp(90px,11vw,150px)!important;right:26%!important;top:49%!important;transform:scaleX(-1) rotate(-5deg)!important;animation:flag-side-wave 4.4s ease-in-out infinite!important;transform-origin:90% 5%!important}
+@keyframes flag-center-wave{0%,100%{transform:translateX(-50%) rotate(-1deg) skewY(0)}50%{transform:translateX(-50%) rotate(1.5deg) skewY(1deg)}}
+@keyframes flag-side-wave{0%,100%{margin-top:0}50%{margin-top:7px}}
+.slide.cover .cover-bamboo-edge{position:absolute!important;z-index:4!important;top:0!important;bottom:0!important;width:clamp(48px,9vw,130px)!important;pointer-events:none!important;opacity:.9!important;
+ background:repeating-linear-gradient(108deg,transparent 0 38px,#f8c46c 39px 44px,transparent 45px 78px),
+ repeating-linear-gradient(14deg,transparent 0 72px,#f8c46c88 73px 77px,transparent 78px 112px);
+ filter:drop-shadow(0 2px 4px #762b1d)}
+.slide.cover .bamboo-left{left:0!important;clip-path:polygon(0 0,100% 0,68% 100%,0 100%)}
+.slide.cover .bamboo-right{right:0!important;transform:scaleX(-1)!important;clip-path:polygon(0 0,100% 0,68% 100%,0 100%)}
+.slide.cover .cover-bird-highlight{position:absolute!important;z-index:6!important;display:block!important;width:clamp(90px,12vw,165px)!important;height:auto!important;right:15%!important;top:13%!important;filter:drop-shadow(0 5px 7px #54201977)!important;animation:bird-glide 5s ease-in-out infinite!important;pointer-events:none!important}
+@keyframes bird-glide{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(-10px,-8px) rotate(2deg)}}
+.slide.cover:before{
+ background:
+ radial-gradient(ellipse at 50% 100%,#fff6c5 0%,#ffd04d 13%,#ff8a1cbb 28%,#ec3b1290 49%,transparent 72%),
+ repeating-radial-gradient(ellipse at 50% 70%,transparent 0 78px,#ffe7a044 80px 82px,transparent 84px 125px)!important;
+}
+.slide.cover .cover-landscape{z-index:2!important}
+.slide.cover .cover-bottom-caption{z-index:7!important}
+.slide.cover .cover-bottom-caption:before{
+ content:"";position:absolute;z-index:-1;left:50%;bottom:-34px;width:110vw;height:170px;
+ transform:translateX(-50%);background:
+ radial-gradient(ellipse at 50% 100%,#fff6c4 0%,#ffd54e 18%,#ff7b16 39%,#ef3210aa 58%,transparent 76%);
+ filter:blur(17px);animation:fire-breath 2.3s ease-in-out infinite alternate;
+}
+@keyframes fire-breath{from{opacity:.65;transform:translateX(-50%) scaleY(.85)}to{opacity:1;transform:translateX(-50%) scaleY(1.12)}}
+@media(max-width:760px){
+ .slide.cover .cover-drum{width:clamp(240px,68vw,390px)!important;top:24%!important}
+ .slide.cover .cover-flags .flag-center{width:120px!important;top:51%!important}
+ .slide.cover .cover-flags .flag-left{width:72px!important;left:16%!important;top:53%!important}
+ .slide.cover .cover-flags .flag-right{width:72px!important;right:16%!important;top:53%!important}
+ .slide.cover .cover-bird-highlight{width:75px!important;right:12%!important;top:19%!important}
+ .slide.cover .cover-bamboo-edge{width:34px!important;opacity:.65!important}
+}
+@media(prefers-reduced-motion:reduce){.slide.cover .drum-spin,.slide.cover .cover-flags svg,.slide.cover .cover-bird-highlight,.slide.cover .cover-bottom-caption:before{animation:none!important}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -863,21 +912,27 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
   <path d="M874 54l12 27 29 2-23 18 8 29-26-17-25 17 8-29-23-18 30-2z" fill="#ffdf78"/>
   <g fill="none" stroke="#ffe7a0" stroke-width="5" opacity=".65"><path d="M0 465Q120 370 240 465T480 465"/><path d="M1120 465Q1240 370 1360 465T1600 465"/></g>
  </svg>
- <svg class="cover-flag" viewBox="0 0 300 210" aria-label="Cờ đỏ sao vàng" role="img">
-  <path d="M22 10V198" stroke="#54251e" stroke-width="8"/><path d="M29 18L270 48V166L29 136Z" fill="#d71920" stroke="#ffd66e" stroke-width="5"/>
-  <path d="M151 58l13 30 33 2-26 21 9 32-29-19-28 19 9-32-26-21 34-2z" fill="#ffdf69"/>
- </svg>
- <svg class="cover-drum" viewBox="0 0 300 300" aria-label="Trống đồng Đông Sơn đang xoay" role="img">
-  <g class="drum-spin">
-   <circle cx="150" cy="150" r="137" fill="#a85a25" fill-opacity=".88" stroke="#ffdf83" stroke-width="8"/>
-   <circle cx="150" cy="150" r="119" fill="none" stroke="#ffdf83" stroke-width="4"/>
-   <circle cx="150" cy="150" r="96" fill="none" stroke="#ffdf83" stroke-width="3" stroke-dasharray="5 7"/>
-   <circle cx="150" cy="150" r="66" fill="none" stroke="#ffdf83" stroke-width="4"/>
-   <circle cx="150" cy="150" r="31" fill="#e6a94d" stroke="#ffdf83" stroke-width="4"/>
-   <g stroke="#ffdf83" stroke-width="5"><path d="M150 19V281M19 150H281M57 57L243 243M243 57L57 243"/><path d="M150 84l14 47 47 19-47 14-14 47-14-47-47-14 47-19z" fill="none"/></g>
-   <g fill="#ffdf83"><path d="M150 7l8 18-8 18-8-18zM293 150l-18 8-18-8 18-8zM150 293l-8-18 8-18 8 18zM7 150l18-8 18 8-18 8z"/></g>
-  </g>
- </svg>
+ <div class="cover-flags" aria-label="Ba lá cờ Việt Nam">
+ <svg class="flag-side flag-left" viewBox="0 0 240 170" aria-hidden="true"><path d="M18 0V168" stroke="#6a3824" stroke-width="7"/><path d="M25 12L224 28V145L25 130Z" fill="#d71920" stroke="#ffd879" stroke-width="4"/><path d="M125 49l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#ffdf70"/></svg>
+ <svg class="flag-center" viewBox="0 0 300 210" aria-label="Cờ đỏ sao vàng ở chính giữa"><path d="M22 0V205" stroke="#5c2b20" stroke-width="9"/><path d="M31 12L280 40V176L31 148Z" fill="#d71920" stroke="#ffe08a" stroke-width="5"/><path d="M157 61l14 31 35 3-27 22 9 34-31-19-30 19 9-34-28-22 36-3z" fill="#ffdf70"/></svg>
+ <svg class="flag-side flag-right" viewBox="0 0 240 170" aria-hidden="true"><path d="M18 0V168" stroke="#6a3824" stroke-width="7"/><path d="M25 12L224 28V145L25 130Z" fill="#d71920" stroke="#ffd879" stroke-width="4"/><path d="M125 49l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#ffdf70"/></svg>
+</div>
+ <svg class="cover-drum" viewBox="0 0 600 600" aria-label="Trống đồng Đông Sơn lớn đang xoay" role="img">
+ <g class="drum-spin">
+  <circle cx="300" cy="300" r="282" fill="#a95d2a" fill-opacity=".35" stroke="#ffdf83" stroke-width="13"/>
+  <circle cx="300" cy="300" r="258" fill="none" stroke="#ffe7a0" stroke-width="6"/>
+  <circle cx="300" cy="300" r="222" fill="none" stroke="#ffe7a0" stroke-width="5" stroke-dasharray="9 10"/>
+  <circle cx="300" cy="300" r="184" fill="none" stroke="#ffe7a0" stroke-width="6"/>
+  <circle cx="300" cy="300" r="145" fill="none" stroke="#ffe7a0" stroke-width="5" stroke-dasharray="5 9"/>
+  <circle cx="300" cy="300" r="105" fill="#c17b39" fill-opacity=".25" stroke="#ffe7a0" stroke-width="6"/>
+  <circle cx="300" cy="300" r="56" fill="#e5ad55" fill-opacity=".35" stroke="#ffe7a0" stroke-width="6"/>
+  <g fill="none" stroke="#ffe7a0" stroke-width="7"><path d="M300 28V572M28 300H572M108 108L492 492M492 108L108 492"/><path d="M300 105l24 130 130 65-130 24-24 130-24-130-130-24 130-65z"/></g>
+  <g fill="#ffe7a0"><path d="M300 20l18 43-18 43-18-43zM580 300l-43 18-43-18 43-18zM300 580l-18-43 18-43 18 43zM20 300l43-18 43 18-43 18z"/></g>
+  <g fill="#ffe7a0" opacity=".9"><path d="M300 150q22-38 44 0t44 0q-22 58-44 0t-44 0z"/><path d="M450 300q38 22 0 44t0 44q-58-22 0-44t0-44z" transform="rotate(90 450 344)"/></g>
+ </g>
+</svg>
+ <div class="cover-bamboo-edge bamboo-left" aria-hidden="true"></div><div class="cover-bamboo-edge bamboo-right" aria-hidden="true"></div>
+ <svg class="cover-bird-highlight" viewBox="0 0 220 130" aria-label="Chim Lạc bay" role="img"><path d="M8 72Q48 5 96 45Q132 5 190 32Q160 35 137 59Q183 58 211 91Q154 68 120 88Q79 58 8 72Z" fill="#263b36" stroke="#eac16c" stroke-width="4"/><path d="M83 55Q105 16 130 10Q126 35 112 60" fill="#d7a34b"/><path d="M128 62l46 18-41-4" fill="#eac16c"/></svg>
  <div class="cover-bottom-caption">ĐỘC LẬP · BẢN SẮC · KHÁT VỌNG</div>
 </section>
 <section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div></section>
