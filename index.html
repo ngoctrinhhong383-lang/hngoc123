@@ -711,26 +711,108 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
  .cover-bamboo{font-size:95px}
 }
 
+
+/* FINAL COVER REPAIR: remove broken glyph ornaments and guarantee visible title/art */
+.slide.cover,.slide.cover.active{
+ display:flex!important;position:relative!important;isolation:isolate!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;max-width:1400px!important;margin:0 auto!important;
+ height:calc(100svh - 80px)!important;min-height:calc(100svh - 80px)!important;max-height:calc(100svh - 80px)!important;
+ overflow:hidden!important;padding:0!important;gap:0!important;
+ border:2px solid #e7bd61!important;border-radius:7px!important;
+ background:radial-gradient(ellipse at 50% 73%,#ffd878 0%,#ff9b36 28%,transparent 60%),linear-gradient(180deg,#b90e18 0%,#d92519 40%,#f05b20 70%,#ffc66d 100%)!important;
+ box-shadow:inset 0 0 0 5px #ffe6a055,0 10px 32px #56231f35!important;
+}
+.slide.cover:before{
+ content:"";position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;opacity:.45!important;
+ background:repeating-radial-gradient(ellipse at 50% 70%,transparent 0 78px,#ffe7a044 80px 82px,transparent 84px 125px)!important;
+}
+.slide.cover:after{content:none!important;display:none!important}
+.slide.cover>*{position:relative;z-index:2}
+.slide.cover .cover-topline{
+ flex:0 0 auto!important;width:100%!important;display:flex!important;justify-content:space-between!important;
+ align-items:center!important;padding:22px clamp(20px,4vw,68px) 0!important;margin:0!important;
+ color:#ffedc2!important;font:600 clamp(10px,1vw,15px)/1.3 "Be Vietnam Pro",Arial,sans-serif!important;
+ letter-spacing:.02em!important;text-shadow:0 1px 5px #7c1d16!important;
+}
+.slide.cover .cover-ornament{
+ position:absolute!important;top:8%!important;left:50%!important;transform:translateX(-50%)!important;
+ font:normal clamp(38px,5vw,72px)/1 Georgia,serif!important;color:#ffe29a!important;
+ opacity:.85!important;pointer-events:none!important;
+}
+.slide.cover .cover-main{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:min(92%,1000px)!important;margin:clamp(45px,11vh,115px) auto 0!important;
+ text-align:center!important;z-index:5!important;
+}
+.slide.cover .cover-kicker{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#ffe8b5!important;font:700 clamp(12px,1.3vw,18px)/1.5 "Be Vietnam Pro",Arial,sans-serif!important;
+ letter-spacing:.18em!important;margin:0 0 15px!important;
+}
+.slide.cover .cover-main h1{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff0bd!important;font:700 clamp(3.5rem,9vw,8.5rem)/1.08 "Noto Serif",Georgia,serif!important;
+ letter-spacing:.025em!important;text-align:center!important;margin:0!important;padding:0!important;
+ max-width:100%!important;text-shadow:0 3px 0 #a13a22,0 8px 24px #5c171766!important;
+}
+.slide.cover .cover-main p{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff1d4!important;font:500 clamp(14px,1.6vw,21px)/1.5 "Be Vietnam Pro",Arial,sans-serif!important;
+ margin:18px 0 0!important;text-shadow:0 2px 8px #6a1c16!important;
+}
+.slide.cover .cover-landscape{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;z-index:1!important;left:0!important;bottom:0!important;
+ width:100%!important;height:45%!important;max-height:390px!important;
+ pointer-events:none!important;flex:none!important;
+}
+.slide.cover .cover-bottom-caption{
+ position:absolute!important;z-index:6!important;bottom:18px!important;left:50%!important;transform:translateX(-50%)!important;
+ color:#fff0c1!important;font:700 clamp(9px,1vw,13px)/1.3 "Be Vietnam Pro",Arial,sans-serif!important;
+ letter-spacing:.2em!important;white-space:nowrap!important;text-shadow:0 2px 7px #4d1714!important;
+}
+@media(max-width:760px){
+ .slide.cover,.slide.cover.active{height:calc(100svh - 70px)!important;min-height:calc(100svh - 70px)!important;max-height:calc(100svh - 70px)!important}
+ .slide.cover .cover-topline{padding:15px 13px 0!important;font-size:8px!important}
+ .slide.cover .cover-main{margin-top:clamp(70px,13vh,120px)!important}
+ .slide.cover .cover-main h1{font-size:clamp(2.8rem,13vw,5rem)!important}
+ .slide.cover .cover-landscape{height:37%!important}
+ .slide.cover .cover-bottom-caption{font-size:8px!important;letter-spacing:.1em!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
 <main id="deck">
 <section class="slide active cover">
- <div class="cover-topline"><span>Bài thuyết trình</span><span>Người thuyết trình: Gia Bảo</span><span>Môn lịch sử</span></div>
- <div class="cover-bamboo left" aria-hidden="true">❧</div><div class="cover-bamboo right" aria-hidden="true">❧</div>
- <div class="cover-bird" aria-hidden="true">𓅃</div>
- <div class="cover-sun-ring" aria-hidden="true"></div>
- <div class="cover-title"><div class="cover-kicker">Bài thuyết trình lịch sử</div><h1>VIỆT NAM</h1></div>
- <svg class="cover-illustration" viewBox="0 0 1400 330" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-  <defs><linearGradient id="golden" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe58a" stop-opacity=".0"/><stop offset="1" stop-color="#ffb72d"/></linearGradient></defs>
-  <path d="M0 255 Q120 205 220 275 T450 260 T700 275 T980 250 T1400 265 V330 H0Z" fill="#ffb42e" opacity=".55"/>
-  <path d="M0 292 Q160 220 300 300 Q430 250 560 305 Q720 245 850 300 Q1030 230 1170 295 Q1290 250 1400 285 V330H0Z" fill="#ffcf54" opacity=".8"/>
-  <g stroke="#7d2b20" stroke-width="7" fill="#e84c27"><path d="M455 276V155L700 85L945 155V276Z"/><path d="M420 158L700 38L980 158L945 172L700 76L455 172Z"/><path d="M490 165L700 108L910 165V276H490Z" fill="#f47b32"/><path d="M520 180L700 135L880 180" fill="none" stroke="#ffcf5c" stroke-width="9"/></g>
-  <g fill="#f7c85d" stroke="#8c3424" stroke-width="5"><path d="M650 270V205Q700 165 750 205V270Z"/><path d="M660 205L700 174L740 205Z"/></g>
-  <path d="M700 208V40" stroke="#5c3020" stroke-width="5"/><path d="M703 44L792 65L703 91Z" fill="#d91f24" stroke="#ffcf61" stroke-width="3"/><path d="M746 59l5 12 13 0-10 8 4 13-12-8-11 8 4-13-10-8h14z" fill="#ffdf67"/>
-  <g fill="none" stroke="#fff0a3" stroke-width="4" opacity=".9"><path d="M0 300Q80 220 180 300T360 300"/><path d="M1040 300Q1130 220 1220 300T1400 300"/></g>
+ <div class="cover-topline"><span>BÀI THUYẾT TRÌNH</span><span>NGƯỜI THUYẾT TRÌNH: GIA BẢO</span><span>MÔN LỊCH SỬ</span></div>
+ <div class="cover-ornament" aria-hidden="true">❧</div>
+ <div class="cover-main">
+  <div class="cover-kicker">HÀNH TRÌNH QUA HƠN 2.000 NĂM LỊCH SỬ</div>
+  <h1>LỊCH SỬ<br>VIỆT NAM</h1>
+  <p>Từ buổi đầu dựng nước đến thời đại hội nhập</p>
+ </div>
+ <svg class="cover-landscape" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs><linearGradient id="templeFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6bd53"/><stop offset="1" stop-color="#8d3022"/></linearGradient></defs>
+  <circle cx="800" cy="300" r="245" fill="#ffe7a0" opacity=".17"/>
+  <circle cx="800" cy="300" r="205" fill="none" stroke="#ffe7a0" stroke-width="3" opacity=".5"/>
+  <path d="M0 400 Q250 320 450 400 T850 390 T1250 390 T1600 375 V500 H0Z" fill="#9f3822" opacity=".38"/>
+  <path d="M0 445 Q220 365 420 445 T820 430 T1220 430 T1600 415 V500 H0Z" fill="#742b22" opacity=".5"/>
+  <g transform="translate(800 0)" fill="url(#templeFill)" stroke="#68271f" stroke-width="9" stroke-linejoin="round">
+   <path d="M-300 410V225L0 105L300 225V410Z"/>
+   <path d="M-350 230L0 70L350 230L300 248L0 125L-300 248Z"/>
+   <path d="M-245 255L0 170L245 255V410H-245Z" fill="#c85a2c"/>
+   <path d="M-105 410V300Q0 205 105 300V410Z" fill="#642a24"/>
+   <path d="M-130 302L0 210L130 302" fill="none" stroke="#ffdc82" stroke-width="13"/>
+   <path d="M-385 410H385" stroke="#ffdc82" stroke-width="12"/>
+  </g>
+  <path d="M800 255V20" stroke="#5b2921" stroke-width="9"/>
+  <path d="M808 30L965 65L808 108Z" fill="#d71920" stroke="#ffdc82" stroke-width="5"/>
+  <path d="M874 54l12 27 29 2-23 18 8 29-26-17-25 17 8-29-23-18 30-2z" fill="#ffdf78"/>
+  <g fill="none" stroke="#ffe7a0" stroke-width="5" opacity=".65"><path d="M0 465Q120 370 240 465T480 465"/><path d="M1120 465Q1240 370 1360 465T1600 465"/></g>
  </svg>
- <div class="cover-bottom-glow" aria-hidden="true"></div>
+ <div class="cover-bottom-caption">ĐỘC LẬP · BẢN SẮC · KHÁT VỌNG</div>
 </section>
 <section class="slide"><div class="eyebrow">Mở đầu</div><h2>01 · Vì sao cần học lịch sử?</h2><div class="layout"><div class="copy"><p class="lead">Lịch sử không chỉ là những mốc thời gian. Đó là câu chuyện về con người, lựa chọn, xung đột, sáng tạo và khát vọng sống độc lập.</p><ul class="facts"><li>Giúp hiểu nguồn gốc cộng đồng và sự hình thành quốc gia.</li><li>Giải thích những biến đổi về chính trị, kinh tế, văn hóa, xã hội.</li><li>Rèn tư duy kiểm chứng tư liệu, nhìn sự kiện trong bối cảnh.</li><li>Gợi mở trách nhiệm gìn giữ di sản và xây dựng tương lai.</li></ul></div><div class="visual"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Literature%20Hanoi.jpg" alt="Văn Miếu – di tích giúp tìm hiểu lịch sử và văn hóa Việt Nam"></div></div></section>
 
