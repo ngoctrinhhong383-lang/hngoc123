@@ -901,6 +901,60 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 .slide.cover .cover-flags .flag-center{display:none!important}
 .slide.cover .cover-ornament{display:none!important}
 
+
+/* RESTORE distinct editorial layouts across the 39-slide deck.
+   The cover-only redesign must not flatten the historical content slides. */
+#deck>.slide:not(.cover):not(.chapter){border:1px solid #c6a35f;outline:0;box-shadow:0 12px 34px #39261918;background-color:#fff9e9;background-image:linear-gradient(130deg,#fffaf0,#f2e4c7)!important}
+#deck>.slide:nth-child(5n+2):not(.chapter):not(.cover){
+ background-image:linear-gradient(110deg,#fffaf0 0 61%,#ead5a7 61% 100%)!important;
+ border-left:9px solid #9e2632!important;
+}
+#deck>.slide:nth-child(5n+2) .layout{grid-template-columns:1.18fr .82fr!important;gap:3vw}
+#deck>.slide:nth-child(5n+2) .visual img{height:46vh;max-height:500px;object-fit:cover;border-radius:48% 48% 4px 4px!important;border:8px solid #fff8e8!important}
+#deck>.slide:nth-child(5n+3):not(.chapter):not(.cover){
+ background:#4a241e!important;color:#fff2d4!important;border:8px double #c8a45b!important;
+}
+#deck>.slide:nth-child(5n+3) h2,#deck>.slide:nth-child(5n+3) .eyebrow{color:#f0cc7d!important}
+#deck>.slide:nth-child(5n+3) p,#deck>.slide:nth-child(5n+3) li,#deck>.slide:nth-child(5n+3) .lead{color:#fff0d0!important}
+#deck>.slide:nth-child(5n+3) .card{background:#60372d!important;color:#fff2d4!important;border:1px solid #bd8b36!important}
+#deck>.slide:nth-child(5n+3) .visual{background:#8b642e!important;border-color:#d5b76f!important}
+#deck>.slide:nth-child(5n+3) .visual img{filter:sepia(.18);border:6px solid #e4c77e!important}
+#deck>.slide:nth-child(5n+4):not(.chapter):not(.cover){
+ background-image:linear-gradient(130deg,#f1dfb7 0 38%,#fffaf0 38% 100%)!important;
+ border-top:8px solid #b88b3f!important;
+}
+#deck>.slide:nth-child(5n+4) .layout{grid-template-columns:.88fr 1.12fr!important}
+#deck>.slide:nth-child(5n+4) .visual{order:-1!important}
+#deck>.slide:nth-child(5n+4) .visual img{height:53vh;max-height:550px;object-fit:cover;border:10px solid #fffaf0!important;box-shadow:12px 12px 0 #c6a15a!important}
+#deck>.slide:nth-child(5n+5):not(.chapter):not(.cover){
+ background-image:radial-gradient(circle at 90% 10%,#e9d4a5 0 12%,transparent 35%),linear-gradient(145deg,#fffaf0,#f4e6ca)!important;
+ border-right:12px solid #9e2632!important;
+}
+#deck>.slide:nth-child(5n+5) .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px}
+#deck>.slide:nth-child(5n+5) .card{border:0!important;border-top:5px solid #9e2632!important;background:#fffdf6!important;box-shadow:5px 6px 0 #e1cda0!important}
+#deck>.slide:nth-child(5n+1):not(.chapter):not(.cover){
+ background-image:linear-gradient(120deg,#f8edda,#fffaf0 48%,#ead7ae)!important;
+ border-bottom:10px solid #b88b3f!important;
+}
+#deck>.slide:nth-child(5n+1) .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#deck>.slide.chapter{
+ background:linear-gradient(110deg,#4a241e 0 62%,#702e25 62% 100%)!important;
+ border:8px double #d0ad64!important;color:#fff1d2!important;
+}
+#deck>.slide.chapter h2{color:#f6d98e!important;text-shadow:0 3px 18px #1c0c0a66!important}
+#deck>.slide.chapter .eyebrow{color:#e9c879!important}
+#deck>.slide.chapter .lead{color:#fff0d0!important}
+#deck>.slide:not(.cover) .heritage-seal{opacity:.11!important}
+@media(max-width:760px){
+ #deck>.slide:nth-child(n):not(.cover):not(.chapter){background-image:linear-gradient(145deg,#fffaf0,#f1e2c2)!important;border:1px solid #c6a35f!important;border-left:5px solid #9e2632!important;box-shadow:0 8px 22px #39261916!important}
+ #deck>.slide:nth-child(5n+3) h2,#deck>.slide:nth-child(5n+3) .eyebrow,#deck>.slide:nth-child(5n+3) p,#deck>.slide:nth-child(5n+3) li,#deck>.slide:nth-child(5n+3) .lead{color:inherit!important}
+ #deck>.slide:nth-child(5n+3) h2,#deck>.slide:nth-child(5n+3) .eyebrow{color:#9e2632!important}
+ #deck>.slide:nth-child(5n+3) .card{background:#fffaf0!important;color:#493528!important}
+ #deck>.slide:nth-child(5n+4) .visual{order:0!important}
+ #deck>.slide:nth-child(5n+5) .cards,#deck>.slide:nth-child(5n+1) .cards{grid-template-columns:1fr!important}
+ #deck>.slide.chapter{background:linear-gradient(145deg,#4a241e,#702e25)!important;border:6px double #d0ad64!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
