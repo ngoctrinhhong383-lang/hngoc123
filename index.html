@@ -475,6 +475,70 @@ body:before{display:none!important}
  .slide:not(.cover) p,.slide:not(.cover) li,.slide:not(.cover) .lead{color:#302820!important}
 }
 
+
+/* GRAND VIETNAMESE ORNAMENTS — lavish decoration with protected text contrast */
+.slide:not(.cover){
+ position:relative;
+ background-image:
+  radial-gradient(ellipse at 0 0,#d8b66c35,transparent 30%),
+  radial-gradient(ellipse at 100% 100%,#477b6830,transparent 32%),
+  radial-gradient(ellipse at 100% 0,#b9575320,transparent 25%),
+  linear-gradient(135deg,#fffaf0,#f3e6cb 55%,#fff8e8)!important;
+}
+.slide:not(.cover):before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.42;
+ background:
+  radial-gradient(circle at 22px 22px,#c59a4c 0 2px,transparent 3px),
+  radial-gradient(circle at calc(100% - 22px) 22px,#c59a4c 0 2px,transparent 3px),
+  radial-gradient(circle at 22px calc(100% - 22px),#c59a4c 0 2px,transparent 3px),
+  radial-gradient(circle at calc(100% - 22px) calc(100% - 22px),#c59a4c 0 2px,transparent 3px);
+}
+.slide .heritage-corners{inset:13px!important;opacity:1!important}
+.slide .heritage-corners:before{
+ display:block!important;inset:3px!important;border:2px solid #bd9147!important;
+ box-shadow:inset 0 0 0 3px #fff6df,inset 0 0 0 5px #bd914755,0 0 0 1px #fff!important;
+ opacity:.9!important;
+}
+.slide .heritage-corners:after{
+ display:block!important;inset:11px!important;border:1px solid #c7a15e!important;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 10px,#bd914777 10px 11px,transparent 11px 21px) top/100% 3px no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 10px,#bd914777 10px 11px,transparent 11px 21px) bottom/100% 3px no-repeat;
+ opacity:.55!important;
+}
+.slide .heritage-corners span{
+ font-size:clamp(46px,5.5vw,76px)!important;color:#a8792e!important;
+ text-shadow:0 1px 0 #fff4d4,0 3px 0 #d5b36b,0 7px 14px #573a1b55!important;
+ filter:drop-shadow(0 0 7px #e4c77b99);
+}
+.slide .heritage-seal{opacity:.14!important;filter:drop-shadow(0 5px 8px #815b2d33)!important}
+.slide .heritage-seal.motif-0{color:#b48a39!important;opacity:.17!important}
+.slide .heritage-seal.motif-1{color:#a12d37!important;opacity:.14!important}
+.slide .heritage-seal.motif-2{color:#39765f!important;opacity:.16!important}
+.slide .heritage-seal.motif-3{color:#397b83!important;opacity:.15!important}
+.slide h2:before{content:"❖  ✦"!important;color:#b18437!important;letter-spacing:.12em}
+.slide h2:after{height:4px!important;background:linear-gradient(90deg,#8d2630,#d9b45f,#477b68,#397b83,transparent)!important;box-shadow:0 2px 8px #9c763b55!important}
+.slide .eyebrow{border:1px solid #b9904d!important;background:linear-gradient(90deg,#fff3d5,#f1dfb6,#e5ecdf,#fff3d5)!important;box-shadow:0 4px 12px #77531b22!important}
+.slide .card{border:1px solid #c5a15d!important;box-shadow:0 8px 20px #63471e20,inset 0 0 0 2px #fff8e9!important}
+.slide .visual{border:2px solid #c29a51!important;box-shadow:0 0 0 4px #fff8e9,0 0 0 6px #bd914755,0 14px 28px #63471e30!important}
+.slide .visual img{border:4px double #d4b36e!important}
+.slide .heritage-seal{animation:regalFloat 13s ease-in-out infinite alternate}
+@keyframes regalFloat{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
+.heritage-motion span{font-size:24px!important;opacity:.25!important;text-shadow:0 0 12px #d7b66c!important}
+.slide:not(.cover) h1,.slide:not(.cover) h2,.slide:not(.cover) h3{color:#842631!important;text-shadow:0 1px 0 #fff!important;opacity:1!important}
+.slide:not(.cover) p,.slide:not(.cover) li,.slide:not(.cover) .lead,.slide:not(.cover) .copy,.slide:not(.cover) .caption,.slide:not(.cover) .card{color:#302820!important;text-shadow:none!important;opacity:1!important}
+.slide:not(.cover) .lead{color:#51402f!important}
+.slide:not(.cover) .heritage-seal{pointer-events:none}
+.slide.cover{border:5px double #d1ad61!important;box-shadow:inset 0 0 0 6px #fff2cf,inset 0 0 0 9px #9c2832,0 20px 55px #3b211d55!important}
+.slide.cover:after{content:"✦  ❖  ✦  ❖  ✦";position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#e5c477;font-size:clamp(17px,2vw,27px);letter-spacing:.45em;text-shadow:0 2px 10px #321719;pointer-events:none}
+@media(max-width:760px){
+ .slide .heritage-corners span{font-size:38px!important}
+ .slide .heritage-corners:after{opacity:.3!important}
+ .slide .heritage-seal{animation:none!important}
+ .slide.cover:after{bottom:12px;letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){.slide .heritage-seal{animation:none!important}}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
