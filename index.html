@@ -1069,6 +1069,9 @@ const motion=document.createElement('div');motion.className='heritage-motion';mo
 motion.innerHTML='<span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span>';
 document.body.appendChild(motion);
 let i=0;
+// Initialize narration state before show() can run from the URL hash.
+let activeUtterance=null;
+let autoPresentation=false;
 function show(n,fromAuto=false){const continueAuto=autoPresentation&&!fromAuto;if(continueAuto&&'speechSynthesis'in window){window.speechSynthesis.cancel();activeUtterance=null;}else if(typeof stopNarration==='function'&&!fromAuto)stopNarration();i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#slide-'+(i+1));if(typeof updateNarrationPanel==='function'&&(fromAuto||continueAuto||slides[i].querySelector('.narration-panel')))updateNarrationPanel();if(continueAuto)setTimeout(()=>speakCurrentSlide(true),350);}
 document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
 document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -1079,8 +1082,6 @@ if(location.hash.startsWith('#slide-'))show(Number(location.hash.replace('#slide
 
 // Slide-by-slide narration: builds a readable presenter script from the current slide's own content.
 const narrationButton=document.getElementById('narrate');
-let activeUtterance=null;
-let autoPresentation=false;
 let vietnameseVoices=[];
 function orderedVietnameseVoices(){
  return [...vietnameseVoices].sort((a,b)=>{
