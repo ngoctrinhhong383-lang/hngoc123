@@ -913,6 +913,128 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 .slide .heritage-corners,
 .slide.cover .cover-ornament{display:none!important;visibility:hidden!important}
 
+
+
+/* CINEMATIC RED-ORANGE HERITAGE THEME — slides 2–39
+   Keep each slide's existing content and layout; unify only the visual language. */
+#deck>.slide:not(.cover){
+  color:#fff0ce!important;
+  background:
+    radial-gradient(ellipse at 50% 105%,#fff0a8 0%,#ffd16a 8%,#ff9a35 22%,transparent 46%),
+    radial-gradient(ellipse at 50% 72%,#ffb34a55 0%,transparent 48%),
+    linear-gradient(180deg,#b90d16 0%,#d92a18 31%,#f05a1d 61%,#f98a2d 82%,#ffc45d 100%)!important;
+  border:2px solid #edc36a!important;
+  outline:1px solid #fff0bd!important;
+  outline-offset:-8px!important;
+  box-shadow:inset 0 0 0 5px #6e211c55,0 16px 45px #5720163b!important;
+}
+#deck>.slide:not(.cover):before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+  pointer-events:none!important;opacity:1!important;
+  background:
+    /* Dong Son drum / sun rings behind the content */
+    repeating-radial-gradient(circle at 50% 78%,transparent 0 42px,#ffe5a02b 44px 46px,transparent 48px 76px),
+    radial-gradient(ellipse at 50% 100%,#fff4bd66 0%,#ffca6540 22%,transparent 58%),
+    /* bamboo stalks at both edges */
+    repeating-linear-gradient(78deg,transparent 0 28px,#ffd17a40 29px 32px,transparent 33px 55px),
+    repeating-linear-gradient(102deg,transparent 0 34px,#ffd17a35 35px 38px,transparent 39px 63px);
+  background-size: min(62vw,760px) min(62vw,760px),100% 100%,72px 100%,72px 100%;
+  background-position:center 105%,center,bottom left,bottom right;
+  background-repeat:no-repeat,no-repeat,repeat-y,repeat-y;
+  mask-image:linear-gradient(90deg,#000 0%,transparent 13%,transparent 87%,#000 100%),linear-gradient(#000,#000);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 13%,transparent 87%,#000 100%);
+}
+#deck>.slide:not(.cover):after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  left:-5%!important;right:-5%!important;bottom:-35px!important;top:auto!important;
+  height:clamp(105px,19vh,190px)!important;width:auto!important;
+  transform:none!important;pointer-events:none!important;opacity:.95!important;
+  background:
+    radial-gradient(ellipse at 50% 100%,#fff8c9 0%,#ffe17c88 22%,#ff9b2d77 48%,transparent 74%),
+    radial-gradient(ellipse at 15% 100%,#ffd34f99 0%,transparent 34%),
+    radial-gradient(ellipse at 85% 100%,#ffd34f99 0%,transparent 34%);
+  filter:blur(9px);
+  animation:slide-hearth-glow 3.2s ease-in-out infinite alternate;
+}
+@keyframes slide-hearth-glow{
+  from{opacity:.72;filter:blur(12px);transform:scaleY(.88)}
+  to{opacity:1;filter:blur(7px);transform:scaleY(1.06)}
+}
+#deck>.slide:not(.cover)>:not(.heritage-seal):not(.heritage-corners){
+  position:relative!important;z-index:2!important;
+}
+#deck>.slide:not(.cover) .eyebrow{
+  color:#ffe7a5!important;background:#7b211b66!important;
+  border:1px solid #f5d48a!important;box-shadow:0 3px 12px #5b1a1644!important;
+}
+#deck>.slide:not(.cover) .eyebrow:before,
+#deck>.slide:not(.cover) .eyebrow:after{color:#ffe6a0!important}
+#deck>.slide:not(.cover) h1,
+#deck>.slide:not(.cover) h2{
+  color:#fff0b7!important;text-shadow:0 3px 0 #9b351d,0 7px 20px #641c1855!important;
+}
+#deck>.slide:not(.cover) h2:before{color:#ffe2a0!important;text-shadow:0 2px 5px #6b211c!important}
+#deck>.slide:not(.cover) h2:after{
+  background:linear-gradient(90deg,#ffe9a8,#ffd16b,#ff9d39,transparent)!important;
+  box-shadow:0 2px 9px #6d261c88!important;
+}
+#deck>.slide:not(.cover) p,
+#deck>.slide:not(.cover) li,
+#deck>.slide:not(.cover) .lead,
+#deck>.slide:not(.cover) .caption{
+  color:#fff1d5!important;text-shadow:0 1px 5px #70251b66;
+}
+#deck>.slide:not(.cover) .lead{font-weight:500!important}
+#deck>.slide:not(.cover) .facts li::marker{color:#ffe09a}
+#deck>.slide:not(.cover) .card,
+#deck>.slide:not(.cover) .quote{
+  color:#fff0d2!important;
+  background:linear-gradient(145deg,#78251fbd,#9a351fc2)!important;
+  border:1px solid #f0c66f!important;border-left:5px solid #ffe09a!important;
+  box-shadow:0 8px 24px #5b1b1744,inset 0 0 0 2px #ffd87922!important;
+}
+#deck>.slide:not(.cover) .card b{color:#ffe6a0!important}
+#deck>.slide:not(.cover) .card:after{color:#ffe5a02b!important}
+#deck>.slide:not(.cover) .quote{border-left-color:#ffe09a!important}
+#deck>.slide:not(.cover) .visual{
+  background:linear-gradient(135deg,#8e271e,#f2ca70 22%,#fff0c0 48%,#bd7b35 72%,#8e271e)!important;
+  border:1px solid #f5d78f!important;outline:1px solid #fff0bd!important;
+  box-shadow:0 12px 30px #5a201b66!important;
+}
+#deck>.slide:not(.cover) .visual:before{border:1px solid #fff0c0!important}
+#deck>.slide:not(.cover) .visual img{
+  border:5px solid #fff0c6!important;box-shadow:0 0 0 1px #8a4a25!important;
+}
+#deck>.slide:not(.cover) .slideNo{
+  color:#ffe9b0!important;background:#77231dcc!important;border-color:#f0ca75!important;
+}
+#deck>.slide.chapter{
+  background:
+    radial-gradient(ellipse at 50% 100%,#fff0a8 0%,#ffae43 20%,transparent 50%),
+    repeating-radial-gradient(circle at 78% 60%,transparent 0 38px,#ffe4a02b 40px 42px,transparent 44px 70px),
+    linear-gradient(180deg,#a90b16 0%,#d62b19 46%,#f67b29 100%)!important;
+  border:3px double #ffe09a!important;
+}
+#deck>.slide.chapter .lead{color:#fff1d5!important}
+#deck>.slide.chapter .heritage-seal{color:#ffe4a0!important;opacity:.23!important}
+#deck>.slide:not(.cover) .heritage-seal{
+  color:#ffe3a0!important;opacity:.2!important;filter:drop-shadow(0 5px 10px #651e1b55)!important;
+}
+#deck>.slide:not(.cover) .heritage-corners{display:none!important}
+@media(max-width:760px){
+  #deck>.slide:not(.cover){border-width:1px!important;outline-offset:-5px!important}
+  #deck>.slide:not(.cover):before{
+    background-size:90vw 90vw,100% 100%,42px 100%,42px 100%;
+    background-position:center 100%,center,bottom left,bottom right;
+    opacity:.75!important;
+  }
+  #deck>.slide:not(.cover):after{height:90px!important;bottom:-22px!important}
+  #deck>.slide:not(.cover) .card{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #deck>.slide:not(.cover):after{animation:none!important}
+}
+
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
