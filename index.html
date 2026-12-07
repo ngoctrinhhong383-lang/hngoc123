@@ -1279,13 +1279,65 @@ const narrationOpeners=[
 "Từ công cuộc Đổi mới, Việt Nam từng bước chuyển mình và mở rộng hội nhập. Chặng đường phía trước thuộc về thế hệ hôm nay: học tập, sáng tạo, sống có trách nhiệm và góp phần xây dựng quê hương."
 ];
 function buildNarration(slide){
- const title=cleanNarrationText(slide.querySelector('h1,h2')?.innerText||'Nội dung slide');
- const eyebrow=cleanNarrationText(slide.querySelector('.eyebrow')?.innerText||'');
  const index=slides.indexOf(slide);
+ const title=cleanNarrationText(slide.querySelector('h1,h2')?.innerText||'');
+ const eyebrow=cleanNarrationText(slide.querySelector('.eyebrow')?.innerText||'');
  const parts=[];
- if(eyebrow) parts.push(eyebrow+'.');
- if(narrationOpeners[index]) parts.push(narrationOpeners[index]);
- parts.push('Sau đây là những nội dung chính của slide '+(index+1)+':');
+ const isCover=slide.classList.contains('cover');
+ const chapter=slide.classList.contains('chapter');
+ if(isCover){
+   parts.push('Kính thưa thầy cô và các bạn, hôm nay chúng ta cùng ngược dòng thời gian để nhìn lại hành trình dựng nước, giữ nước và phát triển của dân tộc Việt Nam. Mỗi dấu mốc là một câu chuyện, và tất cả kết nối thành dòng chảy lịch sử mà chúng ta đang tiếp nối.');
+ }else if(chapter){
+   const chapterLead={
+    3:'Để hiểu hành trình ấy bắt đầu từ đâu, trước hết hãy trở về buổi đầu dựng nước, khi những cộng đồng cư dân Việt cổ đặt nền móng cho lịch sử dân tộc.',
+    8:'Từ buổi đầu dựng nước, lịch sử bước sang một chặng đường nhiều thử thách: đất nước phải đối mặt với ách đô hộ, nhưng ý chí tự chủ vẫn được gìn giữ và hun đúc.',
+    14:'Sau chiến thắng Bạch Đằng năm 938, một thời kỳ mới mở ra. Vấn đề đặt ra không chỉ là giành lại độc lập, mà còn là xây dựng và củng cố một quốc gia tự chủ.',
+    23:'Qua nhiều thế kỷ xây dựng Đại Việt, đất nước bước vào thời kỳ phân tranh và biến động. Chính trong hoàn cảnh ấy, phong trào Tây Sơn đã tạo nên bước ngoặt đáng chú ý.',
+    29:'Từ những biến động của các triều đại phong kiến, Việt Nam bước vào thời kỳ đấu tranh trước sự xâm lược của thực dân và những chuyển biến mạnh mẽ của xã hội.',
+    34:'Khát vọng độc lập tiếp tục được hun đúc, đưa phong trào cách mạng bước vào những thời khắc quyết định của thế kỷ XX.',
+    39:'Sau những năm tháng chiến tranh và chia cắt, đất nước bước vào hành trình thống nhất, khôi phục và xây dựng tương lai.'
+   };
+   parts.push(chapterLead[index]||('Tiếp nối chặng đường vừa tìm hiểu, chúng ta cùng bước sang một giai đoạn mới của lịch sử dân tộc: '+title+'.'));
+ }else{
+   const transitions={
+    1:'Trước khi lần theo từng mốc thời gian, hãy cùng nhìn lại vì sao việc học lịch sử có ý nghĩa với mỗi chúng ta.',
+    2:'Muốn hiểu rõ dòng chảy ấy, ta cần nhìn toàn cảnh những chặng đường lớn, rồi lần lượt trở về từng thời kỳ.',
+    4:'Những cộng đồng cư dân đầu tiên đã thích nghi với môi trường sống và tạo nên nền tảng cho sự hình thành văn hóa Việt cổ.',
+    5:'Từ đời sống lao động và sáng tạo ấy, văn hóa Đông Sơn phát triển rực rỡ, để lại những dấu tích đặc sắc mà tiêu biểu là trống đồng.',
+    6:'Những thành tựu văn hóa ấy gắn với sự hình thành nhà nước Văn Lang dưới thời các Vua Hùng.',
+    7:'Từ Văn Lang, nhà nước Âu Lạc tiếp tục phát triển với dấu ấn thành Cổ Loa và câu chuyện An Dương Vương.',
+    9:'Dù phải sống dưới ách đô hộ, người Việt vẫn bền bỉ gìn giữ bản sắc và nuôi dưỡng khát vọng tự chủ.',
+    10:'Khát vọng ấy được thể hiện mạnh mẽ qua cuộc khởi nghĩa của Hai Bà Trưng, một dấu mốc lớn trong lịch sử đấu tranh của dân tộc.',
+    11:'Tinh thần phản kháng không dừng lại ở đó. Nhiều thế hệ tiếp tục đứng lên, trong đó có cuộc khởi nghĩa gắn với tên tuổi Bà Triệu.',
+    12:'Từ những cuộc khởi nghĩa, con đường giành lại quyền tự chủ dần được mở rộng qua vai trò của các hào trưởng và chính quyền bản địa.',
+    13:'Những bước tiến về tự chủ tạo tiền đề cho bước ngoặt quyết định trên sông Bạch Đằng năm 938.',
+    15:'Độc lập đã được khẳng định, nhưng để giữ vững nền độc lập ấy, đất nước cần một nhà nước thống nhất và vững mạnh.',
+    16:'Sau khi củng cố quốc gia, triều Tiền Lê tiếp tục đối mặt với thử thách quân sự để bảo vệ nền độc lập non trẻ.',
+    17:'Bước sang triều Lý, tầm nhìn xây dựng đất nước được thể hiện rõ qua quyết định dời đô ra Thăng Long.',
+    18:'Một kinh đô mới tạo nền tảng cho sự phát triển lâu dài, đồng thời Đại Việt vẫn phải chủ động bảo vệ chủ quyền trước các thế lực bên ngoài.',
+    19:'Những cuộc kháng chiến bảo vệ bờ cõi song hành với quá trình xây dựng một quốc gia ngày càng phát triển.',
+    20:'Sức mạnh của Đại Việt không chỉ thể hiện trên chiến trường mà còn được bồi đắp qua văn hóa, giáo dục và đời sống tinh thần.',
+    21:'Tuy nhiên, lịch sử không chỉ có những giai đoạn hưng thịnh. Những khủng hoảng và biến động cũng đặt ra yêu cầu phục hồi đất nước.',
+    22:'Từ những nỗ lực phục hồi, triều Lê sơ dưới thời Lê Thánh Tông đạt tới một giai đoạn phát triển nổi bật.',
+    24:'Những mâu thuẫn chính trị kéo dài đã dẫn đến tình trạng phân tranh, chia cắt và nhiều biến động trong đời sống xã hội.',
+    25:'Trong bối cảnh ấy, phong trào Tây Sơn nổi lên, tạo nên chuyển biến lớn vào cuối thế kỷ XVIII.',
+    26:'Thắng lợi của phong trào Tây Sơn gắn liền với tài năng quân sự của Nguyễn Huệ, đặc biệt trong chiến thắng mùa xuân năm 1789.',
+    27:'Sau thời Tây Sơn, triều Nguyễn xác lập một triều đại mới và để lại nhiều dấu ấn về chính trị, văn hóa, kiến trúc.',
+    28:'Từ giữa thế kỷ XIX, vận mệnh đất nước bước vào thử thách mới khi thực dân Pháp tiến hành xâm lược Việt Nam.',
+    30:'Trước tình hình mới, các phong trào yêu nước xuất hiện với nhiều khuynh hướng và cách thức hoạt động khác nhau.',
+    31:'Những lựa chọn ấy phản ánh nỗ lực tìm con đường cứu nước trong bối cảnh thế giới và xã hội Việt Nam nhiều biến chuyển.',
+    32:'Từ hành trình tìm đường cứu nước, cách mạng Việt Nam dần hình thành một đường lối mới và tổ chức lãnh đạo thống nhất.',
+    33:'Những chuyển biến đó hội tụ trong thắng lợi của Cách mạng tháng Tám năm 1945, mở ra một kỷ nguyên mới.',
+    35:'Giành được chính quyền mới chỉ là bước đầu. Độc lập tiếp tục phải được bảo vệ trong cuộc kháng chiến trường kỳ.',
+    36:'Sau Hiệp định Genève năm 1954, đất nước tạm thời bị chia cắt; cuộc đấu tranh vì hòa bình và thống nhất tiếp tục trong bối cảnh quốc tế phức tạp.',
+    37:'Thắng lợi năm 1975 khép lại chiến tranh, đưa đất nước đến thống nhất và mở ra nhiệm vụ hàn gắn, tái thiết.',
+    38:'Từ nền tảng thống nhất, Việt Nam bước vào công cuộc Đổi mới, hội nhập và hướng tới tương lai.'
+   };
+   if(eyebrow) parts.push(eyebrow+'.');
+   if(transitions[index]) parts.push(transitions[index]);
+   else if(title) parts.push('Trong dòng chảy lịch sử ấy, '+title.toLocaleLowerCase('vi')+' là một dấu mốc cần được nhìn nhận trong bối cảnh của thời đại.');
+ }
+ // Gather only the slide's own teaching points; never announce slide numbers or say "sau đây là nội dung".
  slide.querySelectorAll('.lead, .copy > p, :scope > p:not(.date):not(.navhint):not(.quote), .facts li, .cards .card, .quote').forEach(el=>{
    if(el.closest('.narration-panel')) return;
    let t=cleanNarrationText(el.innerText);
@@ -1293,8 +1345,18 @@ function buildNarration(slide){
    if(el.classList.contains('card')){const b=el.querySelector('b');if(b){const label=cleanNarrationText(b.innerText);t=label+': '+cleanNarrationText(el.innerText.replace(b.innerText,''));}}
    parts.push(t);
  });
- slide.querySelectorAll('.visual .caption').forEach(el=>{const t=cleanNarrationText(el.innerText);if(t)parts.push('Hình ảnh minh họa: '+t);});
- parts.push('Lịch sử nhắc chúng ta rằng độc lập, hòa bình và bản sắc dân tộc là những giá trị cần được trân trọng. Hiểu quá khứ để tự tin bước tới tương lai, bằng tri thức, lòng nhân ái và trách nhiệm với quê hương Việt Nam.');
+ slide.querySelectorAll('.visual .caption').forEach(el=>{const t=cleanNarrationText(el.innerText);if(t)parts.push('Hình ảnh gợi nhắc '+t.toLocaleLowerCase('vi')+'.');});
+ const bridges={
+  1:'Từ câu hỏi ấy, chúng ta hãy nhìn bao quát những chặng đường lớn đã làm nên lịch sử Việt Nam.',
+  2:'Và để bắt đầu hành trình, hãy trở về buổi đầu khi con người sinh sống, lao động trên mảnh đất này.',
+  7:'Nhưng câu chuyện dựng nước cũng sớm gắn với thử thách giữ nước. Đó là chặng đường tiếp theo chúng ta cùng tìm hiểu.',
+  13:'Chiến thắng Bạch Đằng mở ra thời kỳ độc lập tự chủ. Từ đây, trọng tâm lịch sử chuyển sang xây dựng quốc gia Đại Việt.',
+  22:'Sau những thành tựu của Đại Việt, các biến động nội bộ đưa đất nước sang một giai đoạn phân tranh và chuyển mình.',
+  28:'Từ đây, lịch sử Việt Nam bước vào thời kỳ đấu tranh giành độc lập trước chủ nghĩa thực dân và những biến động của thời đại.',
+  33:'Thắng lợi của Cách mạng tháng Tám mở ra nhà nước mới, nhưng nền độc lập vẫn đứng trước những thử thách cam go.',
+  37:'Thống nhất đất nước là một dấu mốc lớn, đồng thời mở đầu chặng đường xây dựng và phát triển trong hòa bình.'
+ };
+ if(bridges[index])parts.push(bridges[index]);
  return parts.join(' ');
 }
 function stopNarration(){autoPresentation=false;const topButton=document.getElementById('narrate');if(topButton)topButton.textContent='🎙 Thuyết minh';if('speechSynthesis' in window){window.speechSynthesis.cancel();}activeUtterance=null;document.querySelectorAll('.narration-status').forEach(el=>el.textContent='Đã dừng thuyết minh.');}
