@@ -32,6 +32,73 @@ button{font:700 13px 'Be Vietnam Pro',sans-serif;cursor:pointer;border:1px solid
 footer{text-align:center;padding:25px;color:#806a54;font-size:12px}
 @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;padding:10px 15px}.navlinks{gap:2px}.navlinks a{font-size:11px;padding:5px 7px}.hero{padding:45px 18px}.grid,.chronology{grid-template-columns:1fr}.flash-wrap{grid-template-columns:1fr}.flash-actions{flex-direction:row;justify-content:center}.section{padding:20px 16px;margin:15px 0}.section-head{gap:10px}.section-num{flex-basis:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+ 
+/* VISUAL UPGRADE · heritage-inspired learning journey */
+:root{--jade:#477b68;--coral:#bd5948;--blue:#527b86}
+body{background:
+ radial-gradient(circle at 8% 14%,#fffefa 0 1px,transparent 2px) 0 0/26px 26px,
+ radial-gradient(ellipse at 92% 18%,#e8d5ae55,transparent 34%),
+ linear-gradient(135deg,#fbf4e5,#f0dfbd 58%,#fff9ed)}
+.hero{isolation:isolate}
+.hero:before{right:-95px;top:-195px;width:510px;height:510px;border:2px solid #f4d98b66;box-shadow:0 0 0 15px #f4d98b12,0 0 0 34px #f4d98b0c,0 0 0 55px #f4d98b08;animation:heroOrbit 34s linear infinite}
+.hero:after{animation:heroGlow 5s ease-in-out infinite alternate}
+.hero-inner:after{content:"❧  ✦  ❧";display:block;margin-top:24px;color:#f4d78e;letter-spacing:.65em;font:24px Georgia,serif;opacity:.82}
+@keyframes heroOrbit{to{transform:rotate(360deg)}}
+@keyframes heroGlow{from{opacity:.35;transform:translateY(0)}to{opacity:.8;transform:translateY(-10px)}}
+.navlinks a{transition:background .2s,transform .2s,color .2s}
+.navlinks a:hover{transform:translateY(-2px)}
+.section{border-radius:8px 20px 8px 20px;border:1px solid #d6bd86;box-shadow:0 15px 36px #51271912,0 0 0 5px #fff9e866; background:linear-gradient(145deg,#fffdf7f5,#fff7e8f5)}
+.section:after{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:1px;background:linear-gradient(90deg,transparent,#d6ad59aa 18%,#d6ad59aa 82%,transparent);pointer-events:none}
+.section-head{align-items:center}
+.section-num{border-radius:12px 50% 50% 50%;background:linear-gradient(145deg,#8e251f,#d36a32);outline:2px solid #d6ad5966;outline-offset:3px}
+.section h2{letter-spacing:.01em}
+.section-intro{font-size:13px;letter-spacing:.015em}
+.knowledge{position:relative;border:1px solid #e4d2aa;border-left:4px solid var(--gold);border-radius:5px 14px 5px 14px;box-shadow:0 5px 14px #6a45150a;transition:transform .25s,box-shadow .25s,border-color .25s}
+.knowledge:after{content:"✧";position:absolute;right:12px;top:8px;color:#c59a4d88;font-size:18px;transition:transform .35s}
+.knowledge:hover{transform:translateY(-4px);box-shadow:0 12px 24px #6a45151c;border-color:#c9a35c}
+.knowledge:hover:after{transform:rotate(45deg) scale(1.25)}
+.knowledge h3{padding-right:20px}
+.tab{position:relative;overflow:hidden;transition:transform .2s,background .2s,box-shadow .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab.active{box-shadow:0 5px 13px #92251f33}
+.tab-panel.active{animation:panelReveal .38s ease both}
+@keyframes panelReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.chronology{position:relative}
+.timecard{border-radius:5px 13px 5px 13px;padding:17px 16px 17px 20px;overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;background:linear-gradient(145deg,#fffefa,#f8efdE)}
+.timecard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--red),var(--gold),var(--jade))}
+.timecard:after{content:"✦";position:absolute;right:10px;bottom:4px;color:#c49a4a33;font-size:28px}
+.timecard:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 12px 22px #51331b18;border-color:#c39b50}
+.timecard b{font-size:17px;padding-right:15px}
+.flash-wrap{align-items:stretch}
+.flashcard{position:relative;min-height:210px;border-radius:7px 20px 7px 20px;border:2px solid #e0bf72;outline:1px solid #fff0c5;outline-offset:-8px;box-shadow:0 18px 30px #7d291f2b;transition:transform .35s,box-shadow .35s}
+.flashcard:before,.flashcard:after{content:"✧";position:absolute;color:#f5d88c;font-size:25px;opacity:.8}
+.flashcard:before{top:13px;left:17px}.flashcard:after{bottom:10px;right:18px}
+.flashcard:hover{transform:translateY(-3px) rotate(-.35deg);box-shadow:0 22px 36px #7d291f38}
+.flashcard.flip-pop{animation:flipPop .34s ease}
+@keyframes flipPop{0%{transform:rotateY(0) scale(1)}45%{transform:rotateY(12deg) scale(.98)}100%{transform:rotateY(0) scale(1)}}
+.flash-actions button{min-width:105px}
+.quiz-card{border-radius:7px 18px 7px 18px;border-top:4px solid var(--gold);box-shadow:0 9px 24px #5127190c}
+.quiz-card h3{font-size:clamp(18px,2.2vw,22px)}
+.answer{position:relative;border-radius:8px 13px 8px 13px;padding:13px 15px;transition:transform .18s,border-color .18s,background .18s}
+.answer:not(:disabled):hover{transform:translateX(4px);border-color:#c49a4a;background:#fff1d1}
+.answer.correct{box-shadow:inset 4px 0 #3d805d}
+.answer.wrong{box-shadow:inset 4px 0 #b84a3c}
+.explain{border-left:4px solid var(--gold);line-height:1.8}
+.result{background:radial-gradient(circle at 50% 0%,#fffdf2,#fff0cc);box-shadow:0 12px 28px #8e5a2017}
+.reflection{transition:border-color .2s,box-shadow .2s}
+.reflection:focus{outline:none;border-color:#b98a3c;box-shadow:0 0 0 3px #d6ad5933}
+.progress-wrap{height:8px;border:1px solid #d5bd8a;padding:1px;background:#f1e4c9}
+.progress{border-radius:9px;box-shadow:0 0 10px #d6ad5977}
+footer{position:relative}
+footer:before{content:"❧  ✦  ❧";display:block;color:#b48a43;letter-spacing:.5em;font:20px Georgia,serif;margin-bottom:10px}
+@media(max-width:760px){
+ .hero-inner:after{font-size:19px}.section{border-radius:7px 15px 7px 15px}
+ .timecard:hover,.knowledge:hover{transform:translateY(-2px)}
+ .flashcard{min-height:180px}
+ .flash-actions button{min-width:0;flex:1}
+}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.tab-panel.active,.flashcard.flip-pop{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -108,7 +175,7 @@ const flashcards=[
 ["Những dấu mốc nào gắn với Đổi mới và hội nhập?","Đổi mới năm 1986; gia nhập ASEAN năm 1995; gia nhập WTO năm 2007."]
 ];
 let flashIndex=0,flipped=false;
-function renderFlash(){document.getElementById('flashLabel').textContent='Thẻ ghi nhớ · '+(flashIndex+1)+'/'+flashcards.length;document.getElementById('flashFront').textContent=flipped?flashcards[flashIndex][1]:flashcards[flashIndex][0];document.getElementById('flashHint').textContent=flipped?'Đáp án · bấm để trở lại câu hỏi':'Bấm vào thẻ để xem đáp án';document.getElementById('flipBtn').textContent=flipped?'Xem câu hỏi':'Lật thẻ';}
+function renderFlash(){const card=document.getElementById('flashcard');card.classList.remove('flip-pop');void card.offsetWidth;card.classList.add('flip-pop');document.getElementById('flashLabel').textContent='Thẻ ghi nhớ · '+(flashIndex+1)+'/'+flashcards.length;document.getElementById('flashFront').textContent=flipped?flashcards[flashIndex][1]:flashcards[flashIndex][0];document.getElementById('flashHint').textContent=flipped?'Đáp án · bấm để trở lại câu hỏi':'Bấm vào thẻ để xem đáp án';document.getElementById('flipBtn').textContent=flipped?'Xem câu hỏi':'Lật thẻ';}
 function flip(){flipped=!flipped;renderFlash()}document.getElementById('flashcard').addEventListener('click',flip);document.getElementById('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});document.getElementById('flipBtn').addEventListener('click',flip);
 document.getElementById('prevFlash').addEventListener('click',()=>{flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flipped=false;renderFlash()});document.getElementById('nextFlash').addEventListener('click',()=>{flashIndex=(flashIndex+1)%flashcards.length;flipped=false;renderFlash()});renderFlash();
 const questions=[
