@@ -99,14 +99,97 @@ footer:before{content:"❧  ✦  ❧";display:block;color:#b48a43;letter-spacing
 }
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.tab-panel.active,.flashcard.flip-pop{animation:none!important}}
 
+
+/* VIETNAMESE HERITAGE EXPERIENCE · visual, motion, sound and interaction */
+:root{--lac:#315d4d;--lac2:#6e9273;--inkred:#79221e;--sun:#e8c878}
+body{background-color:#f5ead2;background-image:radial-gradient(ellipse at 50% 8%,#fffdf6 0,transparent 38%),repeating-linear-gradient(45deg,#8c64200a 0 1px,transparent 1px 13px)}
+.hero{padding-bottom:48px;background:linear-gradient(115deg,#351c1b,#78231e 48%,#a64a27 78%,#d58c42)}
+.hero:before{background:repeating-conic-gradient(from 0deg,#f4d98b16 0deg 2deg,transparent 2deg 12deg);border-radius:50%;animation:drumTurn 70s linear infinite}
+.hero:after{border-color:#f5d98b55;box-shadow:0 0 0 13px #f5d98b12,0 0 0 27px #f5d98b0b,0 0 0 43px #f5d98b08}
+@keyframes drumTurn{to{transform:rotate(360deg)}}
+.heritage-ribbon{max-width:1120px;margin:0 auto 24px;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.heritage-tile{position:relative;overflow:hidden;min-height:150px;padding:13px 12px 12px;text-align:center;border:1px solid #c8a45e;border-radius:8px 18px 8px 18px;background:linear-gradient(145deg,#fffdf7,#f1e2c3);box-shadow:0 8px 20px #4a2a1512;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.heritage-tile:hover,.heritage-tile.active{transform:translateY(-4px);box-shadow:0 14px 25px #4a2a1524;border-color:#9c692e}
+.heritage-tile svg{width:100%;height:78px;display:block;margin:auto;overflow:visible}
+.heritage-tile b{display:block;color:#78251f;font:700 15px 'Noto Serif',serif;margin-top:3px}
+.heritage-tile small{display:block;color:#7d6852;font-size:11px}
+.drum-ring{transform-origin:center;animation:drumTurn 28s linear infinite}
+.lac-bird{transform-origin:center;animation:birdFloat 3.8s ease-in-out infinite}
+@keyframes birdFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.lotus-petal{transform-origin:center;animation:lotusSway 4s ease-in-out infinite alternate}
+@keyframes lotusSway{to{transform:rotate(5deg)}}
+.audio-dock{max-width:1120px;margin:0 auto 18px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.audio-note{font-size:12px;color:#72563c}
+.audio-toggle{display:inline-flex;align-items:center;gap:8px;background:#3d6250;color:#fff7df;border:1px solid #c6a55d;border-radius:30px;padding:10px 16px}
+.audio-toggle[aria-pressed=true]{background:#8b2b24}
+.audio-toggle .audio-dot{width:8px;height:8px;border-radius:50%;background:#f3d78c;box-shadow:0 0 0 4px #f3d78c2c}
+.culture-detail{margin:10px 0 0;padding:13px 16px;border-left:4px solid var(--gold);border-radius:4px 12px 12px 4px;background:#f4ead4;color:#5e4936;font-size:13px;line-height:1.8;min-height:54px}
+.culture-detail strong{color:#852a23}
+.section.culture-section{background:linear-gradient(135deg,#fffaf0,#f3e5c9);border-color:#c8a45e}
+.section.culture-section:before{content:"☼";font:70px Georgia,serif;color:#c79b4b18;border:0;border-radius:0;box-shadow:none;width:auto;height:auto;right:20px;top:0}
+.section.culture-section .section-num{background:linear-gradient(145deg,#315d4d,#6e9273)}
+.section.culture-section h2{color:#315d4d}
+.culture-caption{font-size:12px;color:#80684b;margin-top:9px}
+.sound-pulse{animation:soundPulse 1.5s ease-in-out infinite}
+@keyframes soundPulse{50%{box-shadow:0 0 0 7px #e5c77725,0 0 18px #e5c77766}}
+@media(max-width:760px){.heritage-ribbon{grid-template-columns:repeat(2,1fr);gap:9px}.heritage-tile{min-height:135px}.audio-dock{align-items:flex-start;flex-direction:column}.hero{padding-bottom:38px}}
+@media(prefers-reduced-motion:reduce){.drum-ring,.lac-bird,.lotus-petal,.sound-pulse{animation:none!important}}
+
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">SỬ KÝ VIỆT NAM · HỌC TẬP TƯƠNG TÁC</div><nav class="navlinks"><a href="#kienthuc">Kiến thức</a><a href="#timeline">Dòng thời gian</a><a href="#flashcards">Thẻ nhớ</a><a href="#luyentap">Luyện tập</a><a href="#tudanhgia">Tự đánh giá</a></nav></div></header>
+<header><div class="nav"><div class="brand">SỬ KÝ VIỆT NAM · HỌC TẬP TƯƠNG TÁC</div><nav class="navlinks"><a href="#dau-an-van-hoa">Văn hóa</a><a href="#kienthuc">Kiến thức</a><a href="#timeline">Dòng thời gian</a><a href="#flashcards">Thẻ nhớ</a><a href="#luyentap">Luyện tập</a><a href="#tudanhgia">Tự đánh giá</a></nav></div></header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Tài liệu tương tác · Sản phẩm B</div><h1>Hành trình qua hơn 2.000 năm lịch sử Việt Nam</h1><p>Từ buổi đầu dựng nước đến thời đại hội nhập. Hãy khám phá từng chặng, kết nối sự kiện với bối cảnh và tự kiểm tra điều mình đã nắm được.</p><div class="hero-tags"><span>06 chặng lịch sử</span><span>Dòng thời gian</span><span>Thẻ ghi nhớ</span><span>Câu hỏi có giải thích</span></div></div></section>
+
+<div class="audio-dock">
+ <button class="audio-toggle" id="ambientToggle" type="button" aria-pressed="false"><span class="audio-dot"></span><span id="ambientLabel">Bật âm nền khám phá</span></button>
+ <span class="audio-note">Âm nền điện tử nhẹ, chỉ phát khi em chủ động bật. Có thể tắt bất cứ lúc nào.</span>
+</div>
+<div class="heritage-ribbon" aria-label="Họa tiết văn hóa Việt Nam">
+ <button class="heritage-tile active" type="button" data-culture="drum">
+  <svg viewBox="0 0 160 84" role="img" aria-label="Minh họa trống đồng">
+   <g class="drum-ring" fill="none" stroke="#a87932" stroke-width="1.4">
+    <circle cx="80" cy="41" r="34"/><circle cx="80" cy="41" r="28"/><circle cx="80" cy="41" r="20"/><circle cx="80" cy="41" r="12"/>
+    <path d="M80 7V75M46 41H114M56 17L104 65M104 17L56 65M67 9L93 73M48 28L112 54M48 54L112 28M67 73L93 9"/>
+   </g><circle cx="80" cy="41" r="5" fill="#a87932"/>
+   <g fill="#477b68"><path d="M80 13l3 5-3 5-3-5zM80 59l3 5-3 5-3-5zM52 41l5-3 5 3-5 3zM98 41l5-3 5 3-5 3z"/></g>
+  </svg><b>Trống đồng Đông Sơn</b><small>Hoa văn và đời sống Việt cổ</small>
+ </button>
+ <button class="heritage-tile" type="button" data-culture="lac">
+  <svg viewBox="0 0 160 84" role="img" aria-label="Minh họa chim Lạc">
+   <g class="lac-bird" fill="none" stroke="#9b4b2d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 53Q48 18 79 42Q100 12 137 25Q111 35 99 52Q72 67 47 51Q35 59 22 53Z"/>
+    <path d="M71 42Q62 18 47 12Q56 34 58 47M82 42Q97 22 117 17Q102 35 97 49M42 52L29 68M49 52L46 69M99 51L112 64"/>
+    <path d="M135 25l12-5-8 11" />
+   </g><circle cx="132" cy="26" r="2" fill="#9b4b2d"/>
+  </svg><b>Chim Lạc</b><small>Biểu tượng nghệ thuật Đông Sơn</small>
+ </button>
+ <button class="heritage-tile" type="button" data-culture="lotus">
+  <svg viewBox="0 0 160 84" role="img" aria-label="Minh họa hoa sen">
+   <g class="lotus-petal" fill="#d98c72" stroke="#a84e40" stroke-width="1.2">
+    <path d="M80 65Q49 37 80 9Q111 37 80 65Z"/><path d="M80 65Q35 55 43 29Q69 34 80 65Z"/><path d="M80 65Q125 55 117 29Q91 34 80 65Z"/><path d="M80 65Q58 64 56 43Q75 46 80 65Z"/><path d="M80 65Q102 64 104 43Q85 46 80 65Z"/>
+   </g><path d="M80 65Q80 75 80 80" stroke="#477b68" stroke-width="3" fill="none"/>
+  </svg><b>Hoa sen Việt</b><small>Hình tượng trong mỹ thuật và đời sống</small>
+ </button>
+ <button class="heritage-tile" type="button" data-culture="royal">
+  <svg viewBox="0 0 160 84" role="img" aria-label="Minh họa họa tiết rồng cung đình">
+   <g fill="none" stroke="#a87932" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 56Q43 25 67 45Q91 66 110 39Q120 25 137 31Q125 40 137 48Q120 58 105 50Q83 78 57 57Q41 44 25 56Z"/>
+    <path d="M119 34l8-13 4 12 10-5-5 13M130 46l9 7-11 1M39 47l-8-12M50 40l-2-13M63 43l7-12"/>
+   </g><circle cx="130" cy="34" r="2" fill="#a87932"/>
+  </svg><b>Rồng cung đình</b><small>Họa tiết kiến trúc và mỹ thuật</small>
+ </button>
+</div>
+<div class="culture-detail" id="cultureDetail" aria-live="polite"><strong>Trống đồng Đông Sơn:</strong> hoa văn trên trống đồng gợi mở đời sống, kỹ thuật luyện kim và sinh hoạt cộng đồng của cư dân Việt cổ.</div>
+
 <main>
 <div class="progress-wrap" aria-label="Tiến độ học"><div class="progress" id="progress"></div></div>
 <section class="section" id="huongdan"><div class="section-head"><div class="section-num">✦</div><div><h2>Cách sử dụng tài liệu</h2><p class="section-intro">Học theo mạch lịch sử, không chỉ ghi nhớ các mốc rời rạc.</p></div></div><div class="grid"><div class="knowledge"><h3>1. Khám phá kiến thức</h3><p>Mở từng chặng để đọc bối cảnh, nhân vật, sự kiện và ý nghĩa được trình bày trong bài thuyết trình A.</p></div><div class="knowledge"><h3>2. Kết nối thời gian</h3><p>Dùng dòng thời gian để nhận ra sự tiếp nối giữa các giai đoạn và những bước ngoặt quan trọng.</p></div><div class="knowledge"><h3>3. Ghi nhớ chủ động</h3><p>Lật thẻ để tự trả lời trước khi xem nội dung ở mặt sau.</p></div><div class="knowledge"><h3>4. Tự kiểm tra</h3><p>Chọn đáp án, đọc giải thích và xem lại phần kiến thức nếu trả lời chưa đúng.</p></div></div></section>
+
+<section class="section culture-section" id="dau-an-van-hoa"><div class="section-head"><div class="section-num">✺</div><div><h2>Dấu ấn văn hóa Việt Nam</h2><p class="section-intro">Chạm vào từng biểu tượng để khám phá lớp nghĩa văn hóa phía sau hoa văn.</p></div></div>
+<p>Văn hóa không chỉ nằm trong những mốc niên đại. Đó còn là nghệ thuật tạo hình, tín ngưỡng, kiến trúc và những biểu tượng được gìn giữ qua nhiều thế hệ.</p>
+<p class="culture-caption">Các hình minh họa là đồ họa trang trí được thiết kế riêng cho tài liệu, không phải ảnh hiện vật khảo cổ.</p></section>
+
 <section class="section" id="kienthuc"><div class="section-head"><div class="section-num">01</div><div><h2>Khám phá 6 chặng lịch sử</h2><p class="section-intro">Mỗi chặng mở rộng từ bối cảnh đến sự kiện và ý nghĩa.</p></div></div>
 <div class="tabs" id="eraTabs"><button class="tab active" data-tab="era1">Buổi đầu dựng nước</button><button class="tab" data-tab="era2">Bắc thuộc – tự chủ</button><button class="tab" data-tab="era3">Đại Việt</button><button class="tab" data-tab="era4">Phân tranh – Nguyễn</button><button class="tab" data-tab="era5">Cách mạng 1858–1945</button><button class="tab" data-tab="era6">1945 đến nay</button></div>
 <div class="tab-panel active" id="era1">
@@ -158,8 +241,36 @@ footer:before{content:"❧  ✦  ❧";display:block;color:#b48a43;letter-spacing
 <section class="section" id="tudanhgia"><div class="section-head"><div class="section-num">05</div><div><h2>Góc tự đánh giá</h2><p class="section-intro">Viết bằng lời của em để biến kiến thức thành hiểu biết của chính mình.</p></div></div><label for="reflection1"><b>1. Sự kiện hoặc giai đoạn nào khiến em muốn tìm hiểu sâu hơn? Vì sao?</b></label><textarea class="reflection" id="reflection1" placeholder="Viết suy nghĩ của em..."></textarea><br><br><label for="reflection2"><b>2. Em thấy được mối liên hệ nào giữa các giai đoạn lịch sử?</b></label><textarea class="reflection" id="reflection2" placeholder="Ví dụ: từ đấu tranh giành quyền tự chủ đến xây dựng và bảo vệ quốc gia..."></textarea><br><br><label for="reflection3"><b>3. Kiến thức nào em cần xem lại sau khi làm bài kiểm tra?</b></label><textarea class="reflection" id="reflection3" placeholder="Ghi lại nội dung cần ôn tập..."></textarea><p class="muted">Các câu trả lời chỉ dùng trong phiên học hiện tại; hãy sao chép nếu em muốn lưu lại.</p></section>
 </main><footer>HỌC LỊCH SỬ ĐỂ HIỂU QUÁ KHỨ · NHÌN RÕ HIỆN TẠI · CÓ TRÁCH NHIỆM VỚI TƯƠNG LAI</footer>
 <script>
+
+/* Sound and culture interactions: starts only after an explicit click */
+const cultureTexts={
+ drum:'<strong>Trống đồng Đông Sơn:</strong> hoa văn trên trống đồng gợi mở đời sống, kỹ thuật luyện kim và sinh hoạt cộng đồng của cư dân Việt cổ.',
+ lac:'<strong>Chim Lạc:</strong> hình chim cách điệu xuất hiện trong nghệ thuật Đông Sơn, thường được dùng như một biểu tượng gợi nhắc văn hóa Việt cổ.',
+ lotus:'<strong>Hoa sen:</strong> hình tượng quen thuộc trong mỹ thuật, kiến trúc và đời sống tinh thần ở Việt Nam qua nhiều thời kỳ.',
+ royal:'<strong>Rồng cung đình:</strong> hình tượng rồng xuất hiện trong trang trí kiến trúc và mỹ thuật cung đình, với kiểu dáng thay đổi theo từng triều đại.'
+};
+document.querySelectorAll('.heritage-tile').forEach(tile=>tile.addEventListener('click',()=>{
+ document.querySelectorAll('.heritage-tile').forEach(x=>x.classList.toggle('active',x===tile));
+ document.getElementById('cultureDetail').innerHTML=cultureTexts[tile.dataset.culture];
+ playCue(660);
+}));
+let audioCtx=null,ambientTimer=null,ambientOn=false,ambientStep=0;
+function getAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function playTone(freq=520,duration=.16,volume=.035){
+ const ctx=getAudio();if(!ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(freq,ctx.currentTime);
+ gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+ osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.03);
+}
+function playCue(freq=580){if(!ambientOn)playTone(freq,.11,.018)}
+const ambientNotes=[392,494,587,494,440,587,659,587];
+function startAmbient(){getAudio();if(!audioCtx)return;ambientOn=true;ambientStep=0;ambientTimer=setInterval(()=>{if(!ambientOn)return;playTone(ambientNotes[ambientStep%ambientNotes.length],.48,.012);ambientStep++},620);document.getElementById('ambientToggle').setAttribute('aria-pressed','true');document.getElementById('ambientToggle').classList.add('sound-pulse');document.getElementById('ambientLabel').textContent='Tắt âm nền';}
+function stopAmbient(){ambientOn=false;if(ambientTimer)clearInterval(ambientTimer);ambientTimer=null;const b=document.getElementById('ambientToggle');b.setAttribute('aria-pressed','false');b.classList.remove('sound-pulse');document.getElementById('ambientLabel').textContent='Bật âm nền khám phá';}
+document.getElementById('ambientToggle').addEventListener('click',()=>{if(ambientOn)stopAmbient();else startAmbient()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ambientOn)stopAmbient()});
+
 const tabs=[...document.querySelectorAll('.tab[data-tab]')];
-tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));}));
+tabs.forEach(t=>t.addEventListener('click',()=>{playCue(520);tabs.forEach(x=>x.classList.toggle('active',x===t));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));}));
 const flashcards=[
 ["Văn hóa Đông Sơn nổi bật với thành tựu nào?","Kỹ thuật luyện kim và nghệ thuật đúc đồng; trống đồng có hoa văn phản ánh sinh hoạt cộng đồng."],
 ["Những di chỉ nào được nêu như dấu tích cư trú sớm?","Núi Đọ, Sơn Vi, Hòa Bình và Bắc Sơn."],
@@ -176,7 +287,7 @@ const flashcards=[
 ];
 let flashIndex=0,flipped=false;
 function renderFlash(){const card=document.getElementById('flashcard');card.classList.remove('flip-pop');void card.offsetWidth;card.classList.add('flip-pop');document.getElementById('flashLabel').textContent='Thẻ ghi nhớ · '+(flashIndex+1)+'/'+flashcards.length;document.getElementById('flashFront').textContent=flipped?flashcards[flashIndex][1]:flashcards[flashIndex][0];document.getElementById('flashHint').textContent=flipped?'Đáp án · bấm để trở lại câu hỏi':'Bấm vào thẻ để xem đáp án';document.getElementById('flipBtn').textContent=flipped?'Xem câu hỏi':'Lật thẻ';}
-function flip(){flipped=!flipped;renderFlash()}document.getElementById('flashcard').addEventListener('click',flip);document.getElementById('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});document.getElementById('flipBtn').addEventListener('click',flip);
+function flip(){playCue(flipped?440:620);flipped=!flipped;renderFlash()}document.getElementById('flashcard').addEventListener('click',flip);document.getElementById('flashcard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});document.getElementById('flipBtn').addEventListener('click',flip);
 document.getElementById('prevFlash').addEventListener('click',()=>{flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flipped=false;renderFlash()});document.getElementById('nextFlash').addEventListener('click',()=>{flashIndex=(flashIndex+1)%flashcards.length;flipped=false;renderFlash()});renderFlash();
 const questions=[
 {t:"Buổi đầu dựng nước",q:"Văn hóa Đông Sơn phát triển rực rỡ vào khoảng thời gian nào?",a:["Thiên niên kỷ I TCN","Thế kỷ X","Thế kỷ XV","Thế kỷ XIX"],c:0,e:"Bài A xác định văn hóa Đông Sơn phát triển rực rỡ vào khoảng thiên niên kỷ I trước Công nguyên."},
@@ -209,7 +320,7 @@ const questions=[
 ];
 let qi=0,score=0,answered=false;
 function renderQuestion(){const q=questions[qi];document.getElementById('qCount').textContent='Câu '+(qi+1)+'/'+questions.length;document.getElementById('qTopic').textContent=q.t;document.getElementById('question').textContent=q.q;document.getElementById('answers').innerHTML='';document.getElementById('explain').className='explain';document.getElementById('explain').textContent='';document.getElementById('nextQuestion').disabled=true;answered=false;q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.addEventListener('click',()=>choose(i));document.getElementById('answers').appendChild(b)});document.getElementById('liveScore').textContent='Đúng: '+score;document.getElementById('result').classList.remove('show');}
-function choose(i){if(answered)return;answered=true;const q=questions[qi],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&i!==q.c)b.classList.add('wrong');});if(i===q.c)score++;document.getElementById('liveScore').textContent='Đúng: '+score;document.getElementById('explain').textContent=(i===q.c?'Chính xác! ':'Chưa đúng. Đáp án đúng là '+String.fromCharCode(65+q.c)+'. ')+q.e;document.getElementById('explain').classList.add('show');document.getElementById('nextQuestion').disabled=false;document.getElementById('nextQuestion').textContent=qi===questions.length-1?'Xem kết quả':'Câu tiếp theo →';}
+function choose(i){if(answered)return;playCue(i===questions[qi].c?740:300);answered=true;const q=questions[qi],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&i!==q.c)b.classList.add('wrong');});if(i===q.c)score++;document.getElementById('liveScore').textContent='Đúng: '+score;document.getElementById('explain').textContent=(i===q.c?'Chính xác! ':'Chưa đúng. Đáp án đúng là '+String.fromCharCode(65+q.c)+'. ')+q.e;document.getElementById('explain').classList.add('show');document.getElementById('nextQuestion').disabled=false;document.getElementById('nextQuestion').textContent=qi===questions.length-1?'Xem kết quả':'Câu tiếp theo →';}
 function next(){if(!answered)return;if(qi<questions.length-1){qi++;renderQuestion()}else{document.querySelector('.quiz-card').style.display='none';const r=document.getElementById('result');r.classList.add('show');document.getElementById('finalScore').textContent=score+'/'+questions.length;document.getElementById('resultTitle').textContent=score>=22?'Rất tốt!':score>=17?'Em đã nắm được nhiều kiến thức!':score>=12?'Hãy ôn lại những phần còn nhầm nhé!':'Mình cùng học lại từng chặng nhé!';document.getElementById('resultText').textContent='Em trả lời đúng '+score+' trên '+questions.length+' câu. Hãy xem lại phần kiến thức theo chặng và thử lại để củng cố.';}}
 function restart(){qi=0;score=0;document.querySelector('.quiz-card').style.display='block';renderQuestion()}
 document.getElementById('nextQuestion').addEventListener('click',next);document.getElementById('restartQuiz').addEventListener('click',restart);document.getElementById('againBtn').addEventListener('click',restart);renderQuestion();
