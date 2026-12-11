@@ -1035,6 +1035,9 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
   #deck>.slide:not(.cover):after{animation:none!important}
 }
 
+
+/* AUDIO-ONLY NARRATION: keep the slide visible; hide transcript and controls panel. */
+.narration-panel,.narration-panel.open{display:none!important;}
 </style></head>
 <body>
 <header><div class="brand">SỬ KÝ VIỆT NAM</div><div class="controls"><button id="museum-open" title="Mở bảo tàng tương tác">🏛 Bảo tàng</button><button id="prev" aria-label="Trang trước">←</button><button id="next" aria-label="Trang sau">→</button><button id="narrate" title="Mở phần thuyết minh cho slide hiện tại">🎙 Thuyết minh</button><button id="full">⛶</button></div></header><div class="progress"><div class="bar" id="bar"></div></div>
@@ -1391,7 +1394,7 @@ function speakCurrentSlide(autoRun=false){
  utterance.onerror=(event)=>{activeUtterance=null;if(event&&event.error==='canceled')return;panel.querySelector('.narration-status').textContent='Không thể phát âm thanh. M có thể đọc phần thuyết minh hiển thị bên trên.';autoPresentation=false;};
  window.speechSynthesis.speak(utterance);
 }
-narrationButton.addEventListener('click',()=>{if(autoPresentation){stopNarration();narrationButton.textContent='🎙 Thuyết minh';return;}autoPresentation=true;updateNarrationPanel();const p=slides[i].querySelector('.narration-panel');p.classList.add('open');narrationButton.textContent='■ Dừng thuyết minh';p.scrollIntoView({behavior:'smooth',block:'nearest'});speakCurrentSlide(true);});
+narrationButton.addEventListener('click',()=>{if(autoPresentation){stopNarration();narrationButton.textContent='🎙 Thuyết minh';return;}autoPresentation=true;updateNarrationPanel();const p=slides[i].querySelector('.narration-panel');narrationButton.textContent='■ Dừng thuyết minh';speakCurrentSlide(true);});
 
 // Image loading: preserve the subject-specific source; never substitute an unrelated generic photo.
 document.querySelectorAll('.visual img').forEach((img)=>{
