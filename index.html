@@ -1036,6 +1036,29 @@ body:has(.slide.cover.active) #deck{height:calc(100svh - 80px);overflow:hidden!i
 }
 
 
+/* LIVING HERITAGE ORNAMENTS: gentle movement, kept clear of slide text and controls. */
+.heritage-motion{z-index:4!important;mix-blend-mode:multiply;opacity:.72}
+.heritage-motion span{bottom:-8vh!important;animation:heritageFloat var(--duration,22s) linear infinite,ornamentTwinkle 4.5s ease-in-out infinite alternate!important}
+.heritage-motion span:nth-child(1){left:5%!important;--duration:24s!important;font-size:25px!important;color:#b58a42!important}
+.heritage-motion span:nth-child(2){left:16%!important;--duration:29s!important;font-size:19px!important;color:#9e2632!important}
+.heritage-motion span:nth-child(3){left:31%!important;--duration:26s!important;font-size:22px!important;color:#477b68!important}
+.heritage-motion span:nth-child(4){left:43%!important;--duration:31s!important;font-size:18px!important;color:#c49a4a!important}
+.heritage-motion span:nth-child(5){left:57%!important;--duration:23s!important;font-size:26px!important;color:#9e2632!important}
+.heritage-motion span:nth-child(6){left:68%!important;--duration:28s!important;font-size:25px!important;color:#477b68!important}
+.heritage-motion span:nth-child(7){left:78%!important;--duration:25s!important;font-size:20px!important;color:#b58a42!important}
+.heritage-motion span:nth-child(8){left:88%!important;--duration:32s!important;font-size:17px!important;color:#9e2632!important}
+.heritage-motion span:nth-child(9){left:95%!important;--duration:27s!important;font-size:24px!important;color:#477b68!important}
+.heritage-motion span:nth-child(10){left:24%!important;--duration:34s!important;font-size:15px!important;color:#c49a4a!important}
+.heritage-motion span:nth-child(11){left:73%!important;--duration:30s!important;font-size:18px!important;color:#9e2632!important}
+@keyframes ornamentTwinkle{from{filter:drop-shadow(0 0 2px #d9b96b44);text-shadow:0 0 3px #d9b96b33}to{filter:drop-shadow(0 0 9px #d9b96b88);text-shadow:0 0 12px #d9b96b77}}
+/* Delicate animated engraved-line accents in each slide's existing seal. */
+.slide .heritage-seal{animation:sealDrift 7s ease-in-out infinite alternate!important;transform-origin:center}
+.slide.active .heritage-seal{filter:drop-shadow(0 0 12px #c49a4a33)}
+.slide .heritage-corners span{animation:cornerGleam 6s ease-in-out infinite alternate}
+@keyframes cornerGleam{from{opacity:.48;transform:scale(.96) rotate(-2deg)}to{opacity:.9;transform:scale(1.04) rotate(2deg)}}
+@media(max-width:760px){.heritage-motion{opacity:.42}.heritage-motion span{font-size:14px!important}.slide .heritage-seal{opacity:.12!important}}
+@media(prefers-reduced-motion:reduce){.heritage-motion span,.slide .heritage-seal,.slide .heritage-corners span{animation:none!important}}
+
 /* AUDIO-ONLY NARRATION: keep the slide visible; hide transcript and controls panel. */
 .narration-panel,.narration-panel.open{display:none!important;}
 </style></head>
@@ -1202,7 +1225,7 @@ slides.forEach((slide,index)=>{
  slide.appendChild(seal);
 });
 const motion=document.createElement('div');motion.className='heritage-motion';motion.setAttribute('aria-hidden','true');
-motion.innerHTML='<span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span>';
+motion.innerHTML='<span>✦</span><span>❀</span><span>✧</span><span>❁</span><span>✦</span><span>❧</span><span>✺</span><span>◈</span><span>❦</span><span>✧</span><span>❀</span>';
 document.body.appendChild(motion);
 let i=0;
 // Initialize narration state before show() can run from the URL hash.
